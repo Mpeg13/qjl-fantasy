@@ -623,7 +623,7 @@ h1 {
 
 .prow {
   display: grid;
-  grid-template-columns: 32px 1fr auto auto auto;
+  grid-template-columns: 32px 1fr auto auto auto 30px;
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -1922,6 +1922,91 @@ body.is-dragging .tk { cursor: grabbing; }
   .tk__pos { font-size: 9.5px; padding: 1px 4px; left: -7px; bottom: -3px; }
 }
 
+
+/* ---------- действие «добавить» в таблице игроков ---------- */
+
+.prow__act {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.prow__act--empty { visibility: hidden; }
+
+.prow__add {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(17, 158, 237, .35);
+  background: var(--blue-soft);
+  color: var(--blue-d);
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, transform .12s;
+}
+
+.prow__add svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.prow:hover .prow__add { border-color: var(--blue); }
+
+.prow__add:hover {
+  background: var(--blue-d);
+  border-color: var(--blue-d);
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+.prow__add:active { transform: scale(.96); }
+
+@media (max-width: 720px) {
+  .prow__add { width: 24px; height: 24px; border-radius: 7px; }
+  .prow__add svg { width: 13px; height: 13px; }
+}
+
+/* ---------- действие «заменить» в таблице состава ---------- */
+
+.prow__replace {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: #FFFFFF;
+  color: var(--muted-2);
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, transform .12s;
+}
+
+.prow__replace svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prow__replace:hover {
+  border-color: var(--blue);
+  color: var(--blue-d);
+  transform: scale(1.06);
+}
+
+@media (max-width: 720px) {
+  .prow__replace { width: 24px; height: 24px; border-radius: 7px; }
+}
+
 </style>
 <style>
 /* =====================================================================
@@ -2568,9 +2653,35 @@ const state = {
   tab: 'squad',
   selected: null,
   query: '',
+  posFilter: null,
   order: SQUAD.map((p) => p.id),   // порядок внутри линии, меняется перетаскиванием
   boost: 'cap',
 };
+
+function addFromMarket(id) {
+  const incoming = MARKET.find((p) => p.id === id);
+  if (!incoming) return;
+
+  const same = SQUAD.filter((p) => p.pos === incoming.pos);
+  if (!same.length) {
+    toast(`В составе нет игрока линии ${POS[incoming.pos]}`);
+    return;
+  }
+
+  const outgoing = same.reduce((a, b) => (a.pts <= b.pts ? a : b));
+  const squadIndex = SQUAD.indexOf(outgoing);
+  const marketIndex = MARKET.indexOf(incoming);
+
+  SQUAD[squadIndex] = { ...incoming };
+  MARKET.splice(marketIndex, 1);
+  MARKET.push({ ...outgoing });
+
+  state.order = state.order.map((x) => (x === outgoing.id ? incoming.id : x));
+  if (state.captain === outgoing.id) state.captain = null;
+
+  renderAll();
+  toast(`${incoming.name} заменил ${outgoing.name} (${POS[incoming.pos]})`);
+}
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -2661,8 +2772,13 @@ function renderList() {
     box.innerHTML = filterPlayers(players).map((p) => rowHtml(p)).join('') || emptyHtml();
     $('#footNote').textContent = `Капитан: ${byId(state.captain).name} · очки ×2`;
   } else {
-    box.innerHTML = filterPlayers(MARKET).map((p) => rowHtml(p, true)).join('') || emptyHtml();
-    $('#footNote').textContent = 'Свободных замен: 1 · до дедлайна тура';
+    const market = state.posFilter
+      ? MARKET.filter((p) => p.pos === state.posFilter)
+      : MARKET;
+    box.innerHTML = filterPlayers(market).map((p) => rowHtml(p, true)).join('') || emptyHtml();
+    $('#footNote').textContent = state.posFilter
+      ? `Замена: ${POS[state.posFilter]} · «Сбросить» покажет всех`
+      : 'Свободных замен: 1 · до дедлайна тура';
   }
 }
 
@@ -2688,6 +2804,17 @@ function rowHtml(p, market = false) {
       <span class="prow__form ${p.form > 0 ? 'is-up' : p.form < 0 ? 'is-down' : ''}">${p.form > 0 ? '+' : ''}${p.form}</span>
       <span class="prow__pts">${p.pts}</span>
       <span class="prow__price">${p.price.toFixed(1)}</span>
+      ${market
+        ? `<span class="prow__act" role="presentation">
+             <span class="prow__add" role="button" tabindex="-1" data-add="${p.id}" aria-label="Добавить ${p.name} в состав">
+               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+             </span>
+           </span>`
+        : `<span class="prow__act" role="presentation">
+             <span class="prow__replace" role="button" tabindex="-1" data-replace="${p.pos}" aria-label="Найти замену ${p.name}">
+               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 12.5V4M2.4 6.6 5 4l2.6 2.6"/><path d="M11 3.5V12M8.4 9.4 11 12l2.6-2.6"/></svg>
+             </span>
+           </span>`}
     </button>`;
 }
 
@@ -2854,6 +2981,30 @@ document.addEventListener('pointercancel', () => {
 });
 
 document.addEventListener('click', (event) => {
+  const replaceBtn = event.target.closest('[data-replace]');
+  if (replaceBtn) {
+    event.preventDefault();
+    event.stopPropagation();
+    state.posFilter = replaceBtn.dataset.replace;
+    state.tab = 'market';
+    $$('.tab').forEach((t) => {
+      const on = t.dataset.tab === 'market';
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    renderList();
+    toast(`Подбор замены: ${POS[state.posFilter]}`);
+    return;
+  }
+
+  const addBtn = event.target.closest('[data-add]');
+  if (addBtn) {
+    event.preventDefault();
+    event.stopPropagation();
+    addFromMarket(Number(addBtn.dataset.add));
+    return;
+  }
+
   const playerEl = event.target.closest('[data-player]');
   if (playerEl && !drag.moved) {
     const p = byId(Number(playerEl.dataset.player));
@@ -2883,6 +3034,7 @@ $$('.seg__btn').forEach((btn) => {
 $$('.tab').forEach((tab) => {
   tab.addEventListener('click', () => {
     state.tab = tab.dataset.tab;
+    state.posFilter = null;
     $$('.tab').forEach((t) => {
       const on = t === tab;
       t.classList.toggle('is-on', on);
