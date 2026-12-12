@@ -127,7 +127,7 @@ a {
   top: 0;
   z-index: 50;
   background: rgba(4, 4, 4, 0.86);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(1, 18, 54, 0.12);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -169,7 +169,7 @@ a {
   flex-direction: column;
   gap: 2px;
   padding-left: 20px;
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 1px solid rgba(1, 18, 54, 0.21);
 }
 
 .arena-title b {
@@ -288,7 +288,7 @@ main {
 .head-note {
   max-width: 280px;
   padding: 16px 18px;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border: 1px dashed rgba(1, 18, 54, 0.24);
   border-radius: 16px;
 }
 
@@ -382,22 +382,19 @@ main {
   gap: 4px;
   aspect-ratio: 720 / 1040;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(1, 18, 54, 0.12);
   border-radius: 22px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05), transparent 50%),
-    linear-gradient(180deg, #0d1c15, #08120d 60%, #0a1710);
+    radial-gradient(circle at 50% 0%, rgba(17, 158, 237, 0.14), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(17, 158, 237, 0.05) 0 46px, transparent 46px 92px),
+    linear-gradient(180deg, #f3f8fe, #e6f0fc 60%, #edf4fd);
 }
 
 .mini-pitch::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.028) 0 46px,
-    transparent 46px 92px
-  );
+  background-image: none;
   pointer-events: none;
 }
 
@@ -405,7 +402,7 @@ main {
   content: "";
   position: absolute;
   inset: 42px 26px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(1, 18, 54, 0.18);
   border-radius: 4px;
   pointer-events: none;
 }
@@ -427,7 +424,7 @@ main {
   transform: translateX(-50%);
   width: 54%;
   height: 74px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(1, 18, 54, 0.15);
 }
 
 .pitch-lines::before {
@@ -490,7 +487,7 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(1, 18, 54, 0.21);
   border-radius: 14px;
   background: #15151a;
   text-align: left;
@@ -586,8 +583,8 @@ main {
   justify-content: center;
   gap: 6px;
   border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(1, 18, 54, 0.45);
+  background: rgba(1, 18, 54, 0.04);
 }
 
 .slot-card.is-empty .slot-pos {
@@ -601,8 +598,8 @@ main {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.5);
+  background: rgba(1, 18, 54, 0.12);
+  color: rgba(1, 18, 54, 0.68);
   font-size: 20px;
   font-weight: 300;
   line-height: 1;
@@ -696,7 +693,7 @@ main {
 
 .chem-legend em {
   margin-left: auto;
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(1, 18, 54, 0.62);
   font-style: normal;
   font-size: 7.5px;
   letter-spacing: 0.04em;
@@ -750,7 +747,7 @@ main {
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(1, 18, 54, 0.06);
 }
 
 .seg button {
@@ -804,9 +801,9 @@ main {
 }
 
 .btn-primary {
-  background: var(--orange);
-  color: #0b0b0d;
-  box-shadow: 0 14px 30px rgba(17, 158, 237, 0.24);
+  background: var(--blue-d);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -14px rgba(4, 114, 175, .55);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -821,7 +818,7 @@ main {
 }
 
 .btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(1, 18, 54, 0.24);
   color: var(--white);
   background: transparent;
 }
@@ -876,9 +873,9 @@ main {
 
 .opponent {
   padding: 14px 16px;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border: 1px dashed rgba(1, 18, 54, 0.24);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(1, 18, 54, 0.04);
 }
 
 .opponent-head {
@@ -925,7 +922,7 @@ main {
   height: 38px;
   flex: 0 0 38px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(1, 18, 54, 0.24);
   border-radius: 10px;
   background: #f2f2f2;
 }
@@ -971,16 +968,16 @@ main {
   align-items: center;
   gap: 8px;
   padding: 6px 9px 6px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(1, 18, 54, 0.14);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(1, 18, 54, 0.05);
   text-align: left;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s var(--ease);
 }
 
 .pool-card:hover {
   border-color: rgba(17, 158, 237, 0.5);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(1, 18, 54, 0.09);
   transform: translateX(2px);
 }
 
@@ -1041,7 +1038,7 @@ main {
   margin-left: auto;
   padding: 2px 5px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(1, 18, 54, 0.14);
   color: var(--muted);
   font-size: 7px;
   font-style: normal;
@@ -1095,8 +1092,8 @@ main {
   width: 21px;
   height: 21px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.6);
+  background: rgba(1, 18, 54, 0.14);
+  color: rgba(1, 18, 54, 0.81);
   font-size: 14px;
   font-weight: 300;
   line-height: 1;
@@ -1209,7 +1206,7 @@ main {
   align-items: center;
   gap: 5px;
   min-width: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 8px;
   line-height: 1.2;
 }
@@ -1223,7 +1220,7 @@ main {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(1, 18, 54, 0.24);
 }
 
 .board-ball.is-red {
@@ -1382,7 +1379,7 @@ main {
   padding: 5px 10px;
   border-radius: 999px;
   background: rgba(4, 4, 4, 0.66);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -1432,10 +1429,10 @@ main {
   display: flex;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(1, 18, 54, 0.11);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.72);
+  background: rgba(1, 18, 54, 0.04);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 11px;
   line-height: 1.4;
   animation: lineIn 0.25s var(--ease);
@@ -1510,7 +1507,7 @@ main {
   height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(1, 18, 54, 0.14);
 }
 
 .stat-bars i {
@@ -1520,7 +1517,7 @@ main {
 }
 
 .stat-bars i + i {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(1, 18, 54, 0.14);
 }
 
 .skip-btn {
@@ -1602,9 +1599,9 @@ main {
 }
 
 .report-badge.is-draw {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(1, 18, 54, 0.14);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(1, 18, 54, 0.24);
 }
 
 .report-score {
@@ -1685,7 +1682,7 @@ main {
   padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(1, 18, 54, 0.05);
 }
 
 .mvp-card {
@@ -1783,7 +1780,7 @@ main {
 .report-notes li {
   display: flex;
   gap: 10px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -2172,7 +2169,7 @@ main {
 .boost-modal {
   width: min(720px, 100%);
   padding: 30px 30px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(1, 18, 54, 0.21);
   border-radius: 28px;
   background:
     radial-gradient(circle at 100% 0%, rgba(17, 158, 237, 0.14), transparent 40%),
@@ -2215,16 +2212,16 @@ main {
   flex-direction: column;
   gap: 6px;
   padding: 16px 14px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(1, 18, 54, 0.18);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(1, 18, 54, 0.06);
   text-align: left;
   transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease;
 }
 
 .boost-card:hover {
   transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(1, 18, 54, 0.12);
 }
 
 .boost-card--red:hover {
@@ -2307,8 +2304,8 @@ main {
   gap: 6px;
   padding: 4px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(1, 18, 54, 0.24);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2411,16 +2408,16 @@ main {
   gap: 4px;
   min-width: 0;
   padding: 8px 5px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(1, 18, 54, 0.15);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(1, 18, 54, 0.05);
   text-align: center;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s var(--ease);
 }
 
 .boost-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(1, 18, 54, 0.1);
 }
 
 .boost-btn--red:hover:not(:disabled) {
@@ -2487,8 +2484,8 @@ main {
   min-width: 15px;
   padding: 1px 3px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.72);
+  background: rgba(1, 18, 54, 0.14);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 7px;
   font-weight: 600;
   text-align: center;
@@ -2512,7 +2509,7 @@ main {
 
 .boost-note {
   margin: 0;
-  color: rgba(255, 255, 255, 0.32);
+  color: rgba(1, 18, 54, 0.45);
   font-size: 7.5px;
   line-height: 1.5;
   letter-spacing: 0.03em;
@@ -2535,8 +2532,8 @@ main {
   gap: 5px;
   padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(1, 18, 54, 0.24);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 7px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -2717,9 +2714,9 @@ main {
   position: relative;
   min-width: 0;
   padding: 18px 18px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(1, 18, 54, 0.12);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(1, 18, 54, 0.04);
   overflow: hidden;
 }
 
@@ -2757,7 +2754,7 @@ main {
 .logic-list li {
   position: relative;
   padding-left: 13px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 12px;
   font-weight: 400;
   line-height: 1.55;
@@ -2785,7 +2782,7 @@ main {
   border-left: 2px solid var(--orange);
   border-radius: 0 8px 8px 0;
   background: rgba(17, 158, 237, 0.07);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 11px;
   line-height: 1.4;
   letter-spacing: 0.02em;
@@ -2874,7 +2871,7 @@ main {
 }
 
 .familiarity-head > p b {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(1, 18, 54, 0.88);
   font-weight: 500;
 }
 
@@ -2889,7 +2886,7 @@ main {
 .familiarity-math p {
   position: relative;
   margin: 0 0 9px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 11.5px;
   font-weight: 300;
   line-height: 1.55;
@@ -2951,7 +2948,7 @@ main {
   padding: 9px 10px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(1, 18, 54, 0.05);
 }
 
 .tactic-matchup-head {
@@ -3145,7 +3142,7 @@ main {
 
 .tactics-notes p {
   margin: 0 0 8px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 11px;
   font-weight: 300;
   line-height: 1.55;
@@ -3330,7 +3327,7 @@ main {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(1, 18, 54, 0.05);
 }
 
 .focus-rule-card > span {
@@ -3366,7 +3363,7 @@ main {
 
 .focus-notes p {
   margin: 0 0 7px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 11px;
   font-weight: 300;
   line-height: 1.55;
@@ -3570,7 +3567,7 @@ main {
   padding: 3px 7px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(1, 18, 54, 0.06);
 }
 
 .attack-counter em {
@@ -3669,7 +3666,7 @@ main {
   height: 8px;
   flex: none;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(1, 18, 54, 0.24);
 }
 
 .kit-dot--home {
@@ -3678,7 +3675,7 @@ main {
 }
 
 .kit-dot--away {
-  background: #e8e8ef;
+  background: #011236;
 }
 
 @media (max-width: 760px) {
@@ -3784,7 +3781,7 @@ main {
 }
 
 .report-scorers-empty {
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(1, 18, 54, 0.45);
   font-size: 12px;
 }
 
@@ -3836,7 +3833,7 @@ main {
   min-width: 0;
   padding: 7px 6px;
   border: 1px solid transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(1, 18, 54, 0.09);
   border-radius: 10px;
 }
 
@@ -3922,8 +3919,8 @@ main {
   gap: 2px;
   padding: 1px 4px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.055);
-  color: rgba(255, 255, 255, 0.55);
+  background: rgba(1, 18, 54, 0.11);
+  color: rgba(1, 18, 54, 0.74);
   font-size: 7.5px;
   line-height: 1.3;
   letter-spacing: 0.02em;
@@ -3932,7 +3929,7 @@ main {
 
 .rp-stats b {
   display: inline;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 8.5px;
   font-weight: 700;
   line-height: 1;
@@ -3978,8 +3975,8 @@ main {
   align-items: baseline;
   gap: 7px;
   padding: 4px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(1, 18, 54, 0.08);
+  color: rgba(1, 18, 54, 0.88);
   font-size: 10px;
 }
 
@@ -4043,7 +4040,7 @@ main {
 
 .report-legend-grid p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(1, 18, 54, 0.84);
   font-size: 10px;
   line-height: 1.45;
 }
@@ -4071,7 +4068,7 @@ main {
   z-index: 60;
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
   background: rgba(5, 10, 20, .94);
-  border-top: 1px solid rgba(255, 255, 255, .1);
+  border-top: 1px solid rgba(1, 18, 54, 0.15);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
 }
@@ -4085,12 +4082,12 @@ main {
   gap: 4px;
   padding: 6px 2px 4px;
   border-radius: 8px;
-  color: rgba(255, 255, 255, .5);
+  color: rgba(1, 18, 54, 0.68);
   text-decoration: none;
   transition: color .15s, background .15s;
 }
 
-.tabbar__item:active { background: rgba(255, 255, 255, .06); }
+.tabbar__item:active { background: rgba(1, 18, 54, 0.12); }
 
 .tabbar__icon {
   width: 23px;
@@ -4129,71 +4126,273 @@ main {
   .is-device-preview .tabbar { display: none; }
 }
 
+/* =====================================================================
+   QJL Fantasy 3.1 — единая система: светлая тема и общий хедер
+   ===================================================================== */
+
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --panel-2: #f7f9fc;
+  --ink: #011236;
+  --ink-2: #27334d;
+  --line: #e7ecf5;
+  --line-2: #dae1f1;
+  --blue: #119eed;
+  --blue-d: #0472af;
+  --blue-soft: #e8f4fe;
+  --muted: #5a6578;
+  --muted-2: #6c7789;
+  --orange: #119eed;
+  --orange-soft: rgba(17, 158, 237, .14);
+  --white: #011236;
+  --radius: 12px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ---------- top bar ---------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 64px;
+  padding: 0 28px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand__logo { width: 152px; height: auto; display: block; }
+
+.brand__tag {
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: linear-gradient(90deg, #D81B74, #BE005C);
+  color: #FFFFFF;
+  font: 700 11px/1 var(--font-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.nav { display: flex; align-items: center; gap: 2px; }
+
+.nav__link {
+  padding: 8px 12px;
+  border-radius: var(--r-ctl);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+
+.nav__link:hover { background: var(--blue-soft); color: var(--blue-d); }
+
+.nav__link.is-current {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--blue);
+  border-radius: 0;
+}
+
+.bar__side { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+.deadline {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.deadline__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.deadline__time { color: var(--ink); font-weight: 700; }
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--blue-soft);
+  color: var(--blue-d);
+  font: 700 11px/1 var(--font-ui);
+  letter-spacing: .03em;
+  cursor: pointer;
+}
+
+.avatar:hover { background: #D9EDFD; color: #03608F; }
+
+
+
+/* ---------- светлое поле и состояния кнопок 3.1 ---------- */
+
+.mini-pitch::after,
+.mini-pitch .mini-pitch-lines {
+  border-color: rgba(1, 18, 54, 0.16);
+}
+
+.btn-primary:disabled,
+.btn-play:disabled {
+  background: #dfe7f2 !important;
+  color: #6c7789 !important;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.hint { color: var(--muted-2); }
+
+/* ---------- адаптив общего хедера (как в QJL Fantasy 3.1) ---------- */
+
+@media (max-width: 1180px) {
+  .level { display: none; }
+}
+
+@media (max-width: 1120px) {
+  .bar { gap: 12px; padding: 0 18px; }
+  .brand__logo { width: 132px; }
+  .brand__tag { display: none; }
+  .nav__link { padding: 8px 8px; font-size: 12.5px; }
+  .deadline { padding: 7px 10px; }
+}
+
+@media (max-width: 1000px) {
+  .deadline__label { display: none; }
+}
+
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .bar { height: 60px; }
+}
+
+@media (max-width: 720px) {
+  .bar { height: 58px; padding: 0 14px; gap: 10px; }
+  .brand__logo { width: 112px; }
+  .avatar { width: 30px; height: 30px; font-size: 10px; }
+  .deadline { padding: 6px 10px; font-size: 11px; }
+  .lang { padding: 2px; }
+  .lang__btn { padding: 5px 6px; }
+}
+
+@media (max-width: 560px) {
+  .deadline { display: none; }
+  .brand__logo { width: 126px; }
+}
+
+/* ---------- нижнее меню: светлое, как в 3.1 ---------- */
+
+.tabbar {
+  background: rgba(255, 255, 255, .94);
+  border-top: 1px solid var(--line-2);
+  z-index: 60;
+}
+
+.tabbar__item { color: var(--muted); }
+.tabbar__item:active { background: #f0f5fc; }
+.tabbar__item.is-active { color: var(--blue-d); }
+.tabbar__item.is-active::before { background: var(--blue); }
+
+/* логотип в общем хедере: не сжимается и держит пропорции */
+.brand__logo {
+  width: 152px;
+  height: auto;
+  flex: 0 0 auto;
+  display: block;
+}
+
+@media (max-width: 1120px) {
+  .brand__logo { width: 132px; }
+}
+
+@media (max-width: 720px) {
+  .brand__logo { width: 118px; }
+}
+
+@media (max-width: 560px) {
+  .brand__logo { width: 112px; }
+}
+
 </style>
   <style>
 /* =====================================================================
-   QJL Arena — служебный переключатель версий
-   Три иконки в шапке + полноэкранный предпросмотр в iframe с реальной
-   шириной вьюпорта, поэтому срабатывают настоящие media queries.
+   QJL Fantasy 3.0 — переключатель версий (десктоп / планшет / телефон)
    ===================================================================== */
 
 .device-switch {
-  justify-self: center;
-  z-index: 130;
   display: flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(10, 10, 13, 0.72);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-2);
+  border-radius: 100px;
+  background: #F7F9FC;
 }
 
 .device-switch__btn {
-  width: 34px;
-  height: 28px;
+  width: 32px;
+  height: 26px;
   display: grid;
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 100px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background .15s, color .15s;
 }
 
 .device-switch__btn svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
 }
 
-.device-switch__btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
+.device-switch__btn:hover { background: #E9F1FB; color: var(--blue-d); }
 
 .device-switch__btn.is-active {
-  background: var(--orange, #119eed);
-  color: #0b0b0d;
+  background: var(--blue);
+  color: #FFFFFF;
 }
 
 .device-switch__btn:focus-visible {
-  outline: 2px solid var(--orange, #119eed);
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
 /* Внутри iframe-предпросмотра служебные элементы не нужны */
-.is-device-preview .device-switch {
-  display: none !important;
-}
+.is-device-preview .device-switch,
+.is-device-preview .mobilebar { display: none !important; }
 
-body.has-device-preview {
-  overflow: hidden;
-}
+body.has-device-preview { overflow: hidden; }
 
 /* ── Полноэкранный предпросмотр ───────────────────────────────────── */
 
@@ -4203,15 +4402,13 @@ body.has-device-preview {
   z-index: 9999;
   display: flex;
   flex-direction: column;
-  background: rgba(4, 4, 4, 0.96);
-  color: #ffffff;
+  background: rgba(1, 18, 54, .96);
+  color: #FFFFFF;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
-.device-preview[hidden] {
-  display: none;
-}
+.device-preview[hidden] { display: none; }
 
 .device-preview__bar {
   flex: 0 0 68px;
@@ -4220,32 +4417,26 @@ body.has-device-preview {
   justify-content: space-between;
   gap: 20px;
   padding: 0 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(10, 10, 13, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(1, 18, 54, .82);
 }
 
-.device-preview__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
+.device-preview__copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 
 .device-preview__kicker {
-  color: var(--orange, #119eed);
-  font-family: "Jost", sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  color: var(--blue);
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
 .device-preview__title {
-  color: #ffffff;
-  font-family: "Jost", sans-serif;
+  color: #FFFFFF;
+  font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 700;
 }
 
 .device-preview__devices {
@@ -4253,70 +4444,57 @@ body.has-device-preview {
   align-items: center;
   gap: 3px;
   padding: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, .04);
 }
 
 .device-preview__device {
-  padding: 7px 14px;
+  padding: 8px 15px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 100px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: rgba(255, 255, 255, .6);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background .18s, color .18s;
 }
 
-.device-preview__device:hover {
-  color: #ffffff;
-}
+.device-preview__device:hover { color: #FFFFFF; }
 
 .device-preview__device.is-active {
-  background: var(--orange, #119eed);
-  color: #0b0b0d;
+  background: var(--blue);
+  color: #FFFFFF;
 }
 
-.device-preview__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.device-preview__actions { display: flex; align-items: center; gap: 12px; }
 
 .device-preview__hint {
-  color: rgba(255, 255, 255, 0.34);
-  font-family: "Jost", sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, .45);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .device-preview__close {
   padding: 9px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 100px;
   background: transparent;
-  color: #ffffff;
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition: background .18s, border-color .18s;
 }
 
-.device-preview__close:hover {
-  border-color: var(--orange, #119eed);
-  background: var(--orange, #119eed);
-  color: #0b0b0d;
-}
+.device-preview__close:hover { border-color: var(--blue); background: var(--blue); }
 
 .device-preview__stage {
   position: relative;
@@ -4328,38 +4506,35 @@ body.has-device-preview {
   padding: 26px;
 }
 
-.device-preview__viewport {
-  position: relative;
-  flex: 0 0 auto;
-}
+.device-preview__viewport { position: relative; flex: 0 0 auto; }
 
 .device-preview__frame {
   position: absolute;
   top: 0;
   left: 0;
   overflow: hidden;
-  border-radius: 10px;
-  background: #040404;
+  border-radius: 8px;
+  background: #FFFFFF;
   box-shadow:
-    0 34px 100px rgba(0, 0, 0, 0.68),
-    0 0 0 1px rgba(255, 255, 255, 0.16);
+    0 34px 100px rgba(0, 0, 0, .5),
+    0 0 0 1px rgba(255, 255, 255, .18);
   transform-origin: top left;
 }
 
 .device-preview__frame.is-tablet {
-  border-radius: 22px;
+  border-radius: 20px;
   box-shadow:
-    0 34px 100px rgba(0, 0, 0, 0.68),
-    0 0 0 8px #17171c,
-    0 0 0 9px rgba(255, 255, 255, 0.14);
+    0 34px 100px rgba(0, 0, 0, .5),
+    0 0 0 8px #0B2447,
+    0 0 0 9px rgba(255, 255, 255, .18);
 }
 
 .device-preview__frame.is-phone {
-  border-radius: 30px;
+  border-radius: 28px;
   box-shadow:
-    0 34px 100px rgba(0, 0, 0, 0.68),
-    0 0 0 7px #17171c,
-    0 0 0 8px rgba(255, 255, 255, 0.14);
+    0 34px 100px rgba(0, 0, 0, .5),
+    0 0 0 7px #0B2447,
+    0 0 0 8px rgba(255, 255, 255, .18);
 }
 
 .device-preview__frame iframe {
@@ -4367,61 +4542,26 @@ body.has-device-preview {
   width: 100%;
   height: 100%;
   border: 0;
-  background: #040404;
+  background: #FFFFFF;
 }
-
-/* ── Адаптив переключателя ────────────────────────────────────────── */
 
 @media screen and (max-width: 720px) {
-  .device-switch {
-    gap: 1px;
-    padding: 2px;
-  }
+  .device-switch { padding: 2px; }
+  .device-switch__btn { width: 28px; height: 24px; }
+  .device-switch__btn svg { width: 15px; height: 15px; }
 
-  .device-switch__btn {
-    width: 29px;
-    height: 26px;
-  }
-
-  .device-switch__btn svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .device-preview__bar {
-    flex: 0 0 58px;
-    gap: 8px;
-    padding: 0 12px;
-  }
-
-  .device-preview__copy,
-  .device-preview__hint {
-    display: none;
-  }
-
-  .device-preview__devices {
-    margin-right: auto;
-  }
-
-  .device-preview__device {
-    padding: 6px 10px;
-    font-size: 9px;
-  }
-
-  .device-preview__close {
-    padding: 8px 11px;
-    font-size: 9px;
-  }
-
-  .device-preview__stage {
-    padding: 18px 10px;
-  }
+  .device-preview__bar { flex: 0 0 58px; gap: 8px; padding: 0 12px; }
+  .device-preview__kicker { display: none; }
+  .device-preview__title { font-size: 12px; }
+  .device-preview__hint { display: none; }
+  .device-preview__device { padding: 7px 10px; font-size: 10px; }
+  .device-preview__close { padding: 8px 12px; font-size: 10px; }
+  .device-preview__stage { padding: 12px; }
 }
 
-@media screen and (max-width: 380px) {
-  .device-switch__btn {
-    width: 26px;
-  }
+/* на узких телефонах переключатель версий уступает место языку */
+@media (max-width: 560px) {
+  .device-switch { display: none; }
 }
 
 </style>
@@ -4435,35 +4575,54 @@ body.has-device-preview {
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-left">
-        <a class="brand" href="#" aria-label="QJL — игровой центр">
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAACkCAYAAABM1GYfAAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAxISURBVHgB7Z3vedvIEcZHfPI9SgVBKog7OFwFViowrwLLFYhXgXUVkK7AvgoEV6BLBUAqsFzBZFcELYgmd95ZDECQmN/zUJS04AJcvJh/uyCvKMDM1+HpNjzehkf8fapck/3x/RUe91dXV58ONYaxWYWnX8KjoHnQ0HZM/ghj0lyFASjCHw80nwE4xocwIPfdf4SxeQxPb2ieNOHxaxTIOvyyJOcpPP4VRBKfoziW4WlN8+Y+CuQbTdutjMlNEMif8ZcwLtGqljRvnhbk4ujSHYuCnOsFOU4CF4iTxAXiJPkbsE1BEyMEkv+jDIwztpK2qeC506QaRYHknowZ0FzC2ISLJtnuLsZJ4gJxkrhAnCQuECeJC8RJ4gJxkrhAnCQuECeJC8RJgpTa1YTqXFyFNeRKrCouh6PTchPe53eaDoOMiblAwqDFZXvvaWDifsKAfKDTcU8TY4gxMXUx7QLfwcXRchv2d0dOF/MxsY5BxhLHjtt2Rb7zgumYmAmkXR0/9smK+/s7OV1Mx8SzmOM05LhAEnwixwVyjJANbMLTimbOIHWQI8Qbkr6Qnhs60a0ZQSS/h9iqOuUxHGG04xlVIGHAfyMl4QSVdMKTE475a3j6ShNizDFxF+MkcYE4SVwgThIXiJPEBeIkcYE4SVwgThIXiJPEBeIkcYE4SaJAnlIb+IKcywU4t0+iQMgX5EyRItWo+FgKSCCOcxRLgUiWyF3VGWImkN0H0CZwgRiAxA2EUwjtzy6m6dmJMy6WApEwj0E8IxqeUccQyWIKwvGMaHgkgTSEUwjtUJrrzBfIxWhMmqU1cg5TCO0N4fxT6gsJUi0F4jFIfyQ3beoREBejOakN2fXlHGbMNPfZgkifcWF5Ul0g/SmEdvM6iGXc0AjtLpD+FEJ7Q3Y8jR2DFOT0ZUwX8906BhnTXc2VQmhvyLCvsV1MQU5fkhcZOtWPVLXj/NqinWSTSuRSvryjEdrdgvSg/XDAFKYZTPyxADv+B2F4DDIs0gX2F9n11cQfi+4fCSALYmyNnJ/5t9BumuLGH6hALItlBTm5WE7USRfqszVCBSL5vi6N0F6Qk4t0Hhqy6+uVBZEiX7cg06AQ2i1jkFcWRPJdbkGmwZgW5LmmtROIpLyCcCRrpBGb04KkuMoaiFRPebEgwIfAXyuWC1qKzXmhENo17kUS24++uguGGuFFBQGAYvNUV49ligvP53QFIilQOsAujdDubkaPNGYV4fwitGdZEM1JrYT2ghwthdBu6WKa3S8agVimum5BFLTxnzRm/yUcuGTfFYgUAZeEIx2sC0QHksFAMYhWbJoYpDDMZN74TVQqpPivIhzRvXTF9kMgbfZhMhtr2ZfzTCm0a+IPSWxN94+FckeaTEbqS4qknRdKob2igfrSCkQTO1j2NVvaCqrkjjUBaiG0vzpvC+WOSsKRviGhJAdBrHoOFaBGtBakIJxKaC88UIV4K7Rb1j+e9ivhrwTSTtCk1HgNTBrt+or9NMJm0pt35JP6hXCkuK/a/8ehm7ctg8tKaPc4JEF7MRbCZpr4oxTaq/1/5AjEMlC9ISeFOGei/Dp2eBZ3xyGBWAaqfwrthc/sJpEuoIpAkK8xa79+7RWLjJ3CwSVYMHMrcoB2jEthM038kVWN/Ukg7UltKI0muJTeREnOIUppg0NXfALpQjwYDhz7hKGK0mjiELEe4unuQaSLsCIdpdB+8EI+JhDL4FKyIEjxZo5IY7whkDb+kDgYex4TiFlw2dZDKmEzr4d0CGMbxSFZVY17Ea3RsWrsQYEMEFxWQvuSnC7ICW0IpxTaj1r5Rc6LwJ12+SS0X4Nm8OJp4zHp4oOzl9BfQbILP2qNFjkvaikJZIDM6JJB3IsUAnQphfZmdw/MIfpYEO1VvxHal+RE3gntWvci9pdqPCqQAYJLySLN3s207qAUNtuQbX9JQ5CyIJFKaIcD1SC4CujvjuaNdLVHNNlLKW0QzkvSXUkCkQ6mUF71ldA+96LZUmj/YuxexGA3KZD2qpfSXc30/x/ANu9phoQLY0ny1P6G8P4KMpjLkSxIZCO0LwkEjGtuaZ5IV3sjuYM9SmAbsT9EIEhVtSSce6F9dsGqdXDaIlniL8haVlEgA7iZr0B/cwtWkfcrFRt/0K5EM1mqiFiQyEZoh91Cq1rJipRzsSKt9VgKm22UwalkPeLiZEhwqEAkN6N1C0iwiqR8lwBiPTakoxTa4VI9JBDQzcDZBxisLi895QWtR6VZGGSdDaEWJIK4Bc0J/R3Y5tJT3iGsB5INaYptGFHtLKM6oWH7B6G/b+0jBbzoOWy7Fvoaza2B41kP0KfqPcIWpA2SKmGzJemQrMg1Xe4XACDWY0U6kD5V1kPjYiJScBM/96MkkDa2aWhmMBZ7NGimoehTmw2pBRIP2LqGgcQil8YQ1mMJbLOhoQlK/Qj4OZVbiL6W8zmrGCTsYwm8J1Xs0fZbW/cZ0VqQCDIfoM0+PtB8MLcejKW2KxoLxrIPrRWR+jzG2ViQ0P9Kfjv8SEp4IOsRybEgEST70FqRi45FeBtEItbjP6SAB7YeWQIBs49bVlgRcMXZObMGtlFnGSSLriFlatsl14JExGl70luR3+gCaa/yUtgsZocqKwpajypDdP2J1oHlKmdOLHLHOiYdg/C2uimNU0S9xIGx7K+gHmRbEHDaPseKxJnehi6H6FqkiyQWxbTWY0XApNxJrMcOHs6K3DDOZC0IY1lLpFD2G61Sbd3vIfrEIINZkdBvLOlXdMYwnrWsMgPTguz7tYdxK1Io+0V99+QsCONXeE7FFJoFZgPrEellQSIKK6IKwlr1I375O02Pj4R9puyvpOcjsM39JKzHDsasSKQkJeE1n1NXirKvtXB8vS0I43FHTtYyyDzOKIQDuwUO/oGU8FZ89ZH+NKvpBxcIOAZZJ5FxtzXdtbzh4B6BN6C+MaodnDW/rDB7YKU42n7WQw0u4zFTzRnxQXjNPdC3eh5nVMIBlsCbUAeshse3Fo4tSyCMX91Z+wiveQP2XdDUYWxW9jOdAB5AIKwTR9YNYWD/yFzP6WHc1N7QyLCxQHgbHyFuNZJ1UTAW9NZ8DtZjB2PzKeoKq8FxrYVjggXCOnHUnBd3IC5bddyTgNOZR5dRXQ3bCmTDGDXniQN1XefhWvZhXP2jfdwDGwiEt+JHxRGRbqLOPdbIyQJ+Exhb4Dzam+SeAmGdW4lk3RnIeD3lvO88ZNzVjJK/c3+BSK/vkpuxIHMtkfN0Lfsw7mqQOYa+x7IWjuEd9X8fkT7iqIH+4zYFjUDvyTqJdq2pNJkXueVpR+PodwbHyUv4jrg90Em+0abyBxdIS5yVbYDtYjk5K6gbAXTWOKbuj6yvqawI+1jRe80tmWcD4+Xieijzyf1cDDpj3WXNQK2HB5zkOysUAzFI0Mr9g1T0+F+dVE4InvEL57xTWhTGawjmUTrb1EFuOO9e4tWBvgad5DtLGE99Dw5qz32vhf3FdsQlxBP7mfU8cGsFeIRJvrOF8Qm9iFmllbE6Rs2gKWf9PTy7/t/xwJN8Zw/rbm2wWky8BvcXxQsJk3WWQEvNc4g7jsG6K7CknoQ+3rOONXKCeOs2kWkFDTXPWRw7FAMbr+peNRLWxT/dEwVZMN4uKq7ZhqnWg8aH8c8GsRBJrktYM2ZNYv+aCb1DzCNjQWHdLGkUSa/VaJzvEjSxyR3nMa+MBYX1V7bFPSy3rK+OcnucoiXjbRGsVvTr4kjBepGsqCfcLwtZs+B2+OWWDQl3Kwh8ApG0+73jPL4hx8DHrVX8n/oen1mTIZJY1ey9AJq3az5qzqMOj7fA+/rcEcYDeyqbR4ZIaovB5v41jTX7SR+HTJGY1A9YH2B2gdyOYwDnBZErMoLzY5PI4MsoHcouPq3ZyNQznokcwiuiY8Db2EA7xV6zYTwQ+nrLemvm6euYcJ7JX5ERrFuqEJnlF0WfFB5g6R+43xvWV14LcsaH87OMFSnhrXtDPsBlHy+dnxLOnzmtGQweOb945q5lKnB+KrrmIy6At+J7YD01e+l8enC/xTorfllMfN3+nTPL+8Aec0wXzr/qIzW/fFBeDl4UOxe4X/VTS83uUs4PHna1+Y44qXfRXx9/8fDWmuS6jWP0XvboTAjuN5eyj1uNS4X7ZTqx3uKxxhxQCiW6Ey96zRFBKFEYd+5OnJ1QHl0YP/N/3NLgECGrzHMAAAAASUVORK5CYII=" alt="QJL">
-          
-        </a>
-        <div class="arena-title">
-          <b>QJL ARENA</b>
-          <span>Виртуальный матч · 6 × 6</span>
-        </div>
+  <header class="bar">
+    <a class="brand" href="fantasy.html" aria-label="QJL Fantasy — моя команда">
+      <img class="brand__logo" src="data:image/svg+xml;base64,ICAgIDxzdmcKICAgICAgd2lkdGg9IjIwMCIKICAgICAgaGVpZ2h0PSI0OCIKICAgICAgdmlld0JveD0iMCAwIDIwMCA0OCIKICAgICAgZmlsbD0ibm9uZSIKICAgICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICAgPgogICAgICA8cGF0aAogICAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgZD0iTTE2Ljg4NTMgNDcuMjE3MkgxNi44ODUxTDE2Ljg4MzggNDcuMjE2OEwxNi44ODAyIDQ3LjIxNThMMTYuODc0NSA0Ny4yMTRMMTYuODczIDQ3LjIxMzVMMTYuODY2NCA0Ny4yMTE1TDE2Ljg1NiA0Ny4yMDgyTDE2Ljg0MzMgNDcuMjA0MkwxNi44MzY5IDQ3LjIwMjFMMTYuODI4NCA0Ny4xOTk0TDE2LjgxMTQgNDcuMTkzOEwxNi43OTIxIDQ3LjE4NzZMMTYuNzc3NCA0Ny4xODI4TDE2Ljc3MDQgNDcuMTgwNEwxNi43NDY5IDQ3LjE3MjZMMTYuNzIxMSA0Ny4xNjM5TDE2LjY5NTggNDcuMTU1MUwxNi42OTMzIDQ3LjE1NDRMMTYuNjYzNCA0Ny4xNDRMMTYuNjMxNCA0Ny4xMzI3TDE2LjU5NzQgNDcuMTIwNkwxNi41OTIzIDQ3LjExODdMMTYuNTYxNSA0Ny4xMDc3TDE2LjQ5IDQ3LjA4MThMMTYuNDgzNiA0Ny4wNzkzTDE2LjQ2OCA0Ny4wNzM3TDE2LjQ0MTkgNDcuMDYzN0wxNi4zOTggNDcuMDQ3M0wxNi4zNTIzIDQ3LjAzMDFMMTYuMzIzNiA0Ny4wMTlMMTYuMzA0OSA0Ny4wMTE4TDE2LjE3NTcgNDYuOTYxTDE2LjE1OTkgNDYuOTU0OUwxNi4xNTE0IDQ2Ljk1MTNMMTYuMDk2OCA0Ni45MjkzTDE2LjA0MDMgNDYuOTA2MkwxNS45ODIxIDQ2Ljg4MjJMMTUuOTc3NyA0Ni44ODA2TDE1Ljk1NTYgNDYuODcxMUwxNS44NjA1IDQ2LjgzMTNMMTUuNzk3IDQ2LjgwNDJMMTUuNzMxNCA0Ni43NzU4TDE1LjU5ODMgNDYuNzE3NkwxNS41Mjc5IDQ2LjY4NkwxNS40NTY4IDQ2LjY1MzlMMTUuMzg0IDQ2LjYyMDdMMTUuMzA5NSA0Ni41ODY0TDE1LjIzNCA0Ni41NTA4TDE1LjE1NjggNDYuNTE0NkwxNS4xNTU0IDQ2LjUxMzdMMTUuMDExNSA0Ni40NDQ3TDE0Ljk5ODIgNDYuNDM4M0wxNC45MTY3IDQ2LjM5ODRMMTQuODMzOSA0Ni4zNTc0TDE0Ljc0OTkgNDYuMzE1MkwxNC42NjQ1IDQ2LjI3MkwxNC42Mzc1IDQ2LjI1OEwxNC40OSA0Ni4xODE5TDE0LjQwMDYgNDYuMTM1QzE0LjMxMDcgNDYuMDg3NiAxNC4yMTkxIDQ2LjAzODYgMTQuMTI1OCA0NS45ODc0TDE0LjAzMTggNDUuOTM1OUwxMy44NDA2IDQ1LjgyODhMMTMuNzQzMyA0NS43NzM0TDEzLjU0NTcgNDUuNjU4OUwxMy40NDUzIDQ1LjU5OTZMMTMuMjQxNSA0NS40Nzc0TDEzLjEzODEgNDUuNDE0MkwxMy4xMTM5IDQ1LjM5OTNDOC4xMzczMSA0Mi4zMzM2IDAgMzQuNzExMyAwIDE3LjYzM1Y4LjIxODkzSDMzLjc3MDhWMTcuNjMzQzMzLjc3MDggMjIuODIxNyAzMi45NjI2IDI3LjE1NjEgMzEuNzAwMSAzMC43NjE0TDMxLjcgMzAuNzYxNkMzMS4xNTg5IDMyLjMwNjcgMzAuNTM0NyAzMy43MTc3IDI5Ljg1NDUgMzUuMDA1TDI5Ljg1NDEgMzUuMDA1NEMyOS43NDA4IDM1LjIxOTcgMjkuNjI2MSAzNS40MzA4IDI5LjUwOTkgMzUuNjM4M0wyOS41MDk2IDM1LjYzODdDMjguOTU2MyAzNi42MjU2IDI4LjM3MTQgMzcuNTM0OSAyNy43NjggMzguMzczNkwyNy42NzQ2IDM4LjUwNDhMMjcuNjc0NCAzOC41MDUyQzI3LjYzODcgMzguNTU0MyAyNy42MDI1IDM4LjYwMTIgMjcuNTY2NSAzOC42NDk4QzI3LjQ3NDYgMzguNzc0MyAyNy4zODI3IDM4Ljg5OSAyNy4yOTAzIDM5LjAyMDJDMjcuMTYxNyAzOS4xODg2IDI3LjAzMjggMzkuMzU0MiAyNi45MDI5IDM5LjUxNjRMMjYuOTAyNCAzOS41MTY2QzI2Ljc3MjUgMzkuNjc4NyAyNi42NDI0IDM5LjgzODEgMjYuNTExNiAzOS45OTQyTDI2LjUxMTUgMzkuOTk0N0MyNi4zODA3IDQwLjE1MDcgMjYuMjQ5NyA0MC4zMDM3IDI2LjExODUgNDAuNDU0TDI2LjExODIgNDAuNDU0MkMyNS45ODY5IDQwLjYwNDUgMjUuODU1MyA0MC43NTE2IDI1LjcyMzYgNDAuODk1OUwyNS43MjM0IDQwLjg5NjFDMjUuNTkxMyA0MS4wNDA1IDI1LjQ2MDEgNDEuMTgxNSAyNS4zMjggNDEuMzE5OUwyNS4zMjc4IDQxLjMyMDFDMjUuMTk2IDQxLjQ1ODMgMjUuMDY0MSA0MS41OTQgMjQuOTMyNiA0MS43MjY2TDI0LjkzMjEgNDEuNzI3MUMyNC44MDA2IDQxLjg1OTUgMjQuNjY4OCA0MS45ODk2IDI0LjUzNzcgNDIuMTE2NEwyNC41MzczIDQyLjExNjZDMjQuNDA2MSA0Mi4yNDM0IDI0LjI3NDggNDIuMzY3NyAyNC4xNDQ0IDQyLjQ4OTJMMjQuMTQ0IDQyLjQ4OTVDMjQuMDEzMyA0Mi42MTEgMjMuODgzMSA0Mi43Mjk1IDIzLjc1MzMgNDIuODQ1NUwyMy43NTMxIDQyLjg0NTdDMjMuNjIzMSA0Mi45NjE3IDIzLjQ5NCA0My4wNzUgMjMuMzY1NCA0My4xODU1TDIzLjM2NTIgNDMuMTg1N0MyMy4yMzY4IDQzLjI5NjMgMjMuMTA4NyA0My40MDQyIDIyLjk4MTYgNDMuNTA5NUwyMi45ODExIDQzLjUwOTdDMjIuODUzOSA0My42MTQ4IDIyLjcyNzQgNDMuNzE3OCAyMi42MDIgNDMuODE4SDIyLjYwMThDMjIuNDc2MSA0My45MTgyIDIyLjM1MTcgNDQuMDE1NCAyMi4yMjgxIDQ0LjExMDZMMjIuMjI3OSA0NC4xMTA4QzIyLjEwNDIgNDQuMjA2IDIxLjk4MTYgNDQuMjk4NCAyMS44NjAyIDQ0LjM4ODRMMjEuODYgNDQuMzg4NkMyMS43Mzg0IDQ0LjQ3ODYgMjEuNjE4MiA0NC41NjYzIDIxLjQ5OTMgNDQuNjUxM0gyMS40OTkxQzIxLjM4IDQ0LjczNjUgMjEuMjYyNCA0NC44MTkzIDIxLjE0NjMgNDQuODk5NUgyMS4xNDZDMjEuMDI5OSA0NC45Nzk3IDIwLjkxNTIgNDUuMDU3NCAyMC44MDE3IDQ1LjEzM0wyMC44MDE1IDQ1LjEzMzNDMjAuNjg4MiA0NS4yMDg5IDIwLjU3NjYgNDUuMjgxOCAyMC40NjY0IDQ1LjM1MjhMMjAuNDY2MyA0NS4zNTNDMjAuMzU2IDQ1LjQyMzggMjAuMjQ3OCA0NS40OTI1IDIwLjE0MTIgNDUuNTU4N0gyMC4xNDFDMjAuMDM0NCA0NS42MjQ5IDE5LjkyOTYgNDUuNjg5MiAxOS44MjY3IDQ1Ljc1MTJIMTkuODI2NkMxOS43MjM0IDQ1LjgxMzEgMTkuNjIyOSA0NS44NzI4IDE5LjUyMzkgNDUuOTMwMkwxOS41MjM3IDQ1LjkzMDRDMTkuNDI0NyA0NS45ODggMTkuMzI3OSA0Ni4wNDMyIDE5LjIzMzIgNDYuMDk2NUgxOS4yMzMxQzE5LjEzODUgNDYuMTQ5OSAxOS4wNDYgNDYuMjAwNyAxOC45NTYgNDYuMjQ5OEgxOC45NTU2QzE4Ljg2NTQgNDYuMjk4OSAxOC43Nzc5IDQ2LjM0NTkgMTguNjkyNCA0Ni4zOTA4SDE4LjY5MjJDMTguNjA2OCA0Ni40MzU2IDE4LjUyNCA0Ni40Nzg2IDE4LjQ0MzcgNDYuNTE5N0gxOC40NDM1TDE4LjIxMDQgNDYuNjM2NkgxOC4yMTAyTDE3Ljk5MzIgNDYuNzQxN0wxNy45OTMgNDYuNzQxOUwxNy43OTMzIDQ2LjgzNkgxNy43OTNMMTcuNjEwOSA0Ni45MTlIMTcuNjEwN0wxNy40NDcxIDQ2Ljk5MTFIMTcuNDQ2OUwxNy4zMDI3IDQ3LjA1MjlIMTcuMzAyNUwxNy4xNzgzIDQ3LjEwNDJIMTcuMTc4MUwxNy4wNzQ4IDQ3LjE0NTZIMTcuMDc0NkwxNi45OTMxIDQ3LjE3NzRIMTYuOTkyOUwxNi45MzM2IDQ3LjE5OTlIMTYuOTMzNEwxNi44OTc1IDQ3LjIxM0gxNi44OTczTDE2Ljg4NTMgNDcuMjE3NEwxNi44ODUzIDQ3LjIxNzJaIgogICAgICAgIGZpbGw9IiMwNzIyNTkiCiAgICAgIC8+CiAgICAgIDxwYXRoCiAgICAgICAgZmlsbC1ydWxlPSJldmVub2RkIgogICAgICAgIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgICBkPSJNMCA2LjA2MTkxVjAuODcwMzMxSDMuMTgwNDNWMS4yNTI5QzMuMTgwNDMgMS42NDMyNyAyLjg2MzkgMS45NTk3MSAyLjQ3MzYzIDEuOTU5NzFIMS4yNzA3NVYzLjA0ODdIMi44NTM2VjMuNDE3N0MyLjg1MzYgMy44MTUzOSAyLjUzMTI5IDQuMTM3ODkgMi4xMzM1MSA0LjEzNzg5SDEuMjcwNzVWNi4wNjE4MkgwTDAgNi4wNjE5MVoiCiAgICAgICAgZmlsbD0iIzA3MjI1OSIKICAgICAgLz4KICAgICAgPHBhdGgKICAgICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICAgIGQ9Ik0zLjg5ODUzIDYuMDYxOTFWMC44NzAzMzFINS43MDY1NkM2LjE2NjQzIDAuODcwMzMxIDYuNTAyODkgMC45MTE2MyA2LjcxNTg0IDAuOTkzOTRDNy4wMTYxIDEuMTA5NTYgNy4yNTA3MSAxLjI5NzM4IDcuNDIwMzMgMS41NTY0NEM3LjU4OTU3IDEuODE1NjkgNy42NzQxOSAyLjEzMTI2IDcuNjc0MTkgMi41MDQzQzcuNjc0MTkgMi43OTQ1NSA3LjYwNjMzIDMuMDcxNzEgNy40NzA5NyAzLjMzNTM5QzcuMzM1NDIgMy41OTkzNiA3LjE0NDIzIDMuNzk0MjEgNi44OTcxMSAzLjkyMDAzVjMuOTM0NjZDNi45NDU2MyAzLjk5NzUzIDcuMDEwOSA0LjEwMTY5IDcuMDkzNDEgNC4yNDY5Nkw4LjEwMjQ5IDYuMDYyMDFINi42ODY1N0w1Ljc2NDUxIDQuMzExNzVINS4xNjkyOFY2LjA2MjAxSDMuODk4NDRMMy44OTg1MyA2LjA2MTkxWk01LjE2OTM4IDMuMjIyNjZINS43MjEyOUM1LjkyOTEzIDMuMjIyNjYgNi4wOTExNSAzLjE2NzMgNi4yMDc2NCAzLjA1NTczQzYuMzIzNjQgMi45NDQ4MyA2LjM4MTUgMi43ODc1MiA2LjM4MTUgMi41ODQxMUM2LjM4MTUgMi4yOTgxOSA2LjI4MDEzIDIuMTE0MDMgNi4wNzcgMi4wMzIwMUM1Ljk2NTQyIDEuOTgzNzggNS44MDU2MiAxLjk1OTcxIDUuNTk3NTggMS45NTk3MUg1LjE2OTI4VjMuMjIyNjZINS4xNjkzOFoiCiAgICAgICAgZmlsbD0iIzA3MjI1OSIKICAgICAgLz4KICAgICAgPHBhdGgKICAgICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICAgIGQ9Ik04LjY3NTc4IDYuMDYxODlWMC44NzAyMDlIMTEuOTI5VjEuOTU5NjhIOS45NDY2MlYyLjkwMzIxSDExLjUyOTRWMy45OTIySDkuOTQ2NjJWNC45NzI4SDEyLjAzMDdWNi4wNjE4OUg4LjY3NTc4WiIKICAgICAgICBmaWxsPSIjMDcyMjU5IgogICAgICAvPgogICAgICA8cGF0aAogICAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgZD0iTTEyLjg0MzggNi4wNjE4OVYwLjg3MDIwOUgxNi4wOTY5VjEuOTU5NjhIMTQuMTE0NlYyLjkwMzIxSDE1LjY5NzNWMy45OTIySDE0LjExNDZWNC45NzI4SDE2LjE5ODVWNi4wNjE4OUgxMi44NDM4WiIKICAgICAgICBmaWxsPSIjMDcyMjU5IgogICAgICAvPgogICAgICA8cGF0aAogICAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgZD0iTTE3LjAxMTcgNi4wNjE5MVYwLjg3MDMzMUgxOC44NTU5QzE5LjY3ODYgMC44NzAzMzEgMjAuMzMwOSAxLjA5ODc4IDIwLjgxMjcgMS41NTY0NEMyMS4yOTQ1IDIuMDE0MSAyMS41MzU2IDIuNjQ2OTcgMjEuNTM1NiAzLjQ1NTQ0QzIxLjUzNTYgNC4yNjg0MyAyMS4yOTQ1IDQuOTA2MyAyMC44MTI3IDUuMzY4NTlDMjAuMzMwOSA1LjgzMDc3IDE5LjY3ODYgNi4wNjE5MSAxOC44NTU5IDYuMDYxOTFIMTcuMDExN1pNMTguMjgyNiA0Ljk3MjkySDE4LjgwNTJDMTkuMjUwMyA0Ljk3MjkyIDE5LjU5NzcgNC44NDIyOCAxOS44NDY4IDQuNTgwODJDMjAuMDk2NSA0LjMxOTQ1IDIwLjIyMDggMy45NDQyOSAyMC4yMjA4IDMuNDU1MzRDMjAuMjIwOCAyLjk3MTMgMjAuMDk1MSAyLjYwMDg2IDE5Ljg0MzggMi4zNDQ0QzE5LjU5MTYgMi4wODc2NSAxOS4yNDU1IDEuOTU5NzEgMTguODA1MiAxLjk1OTcxSDE4LjI4MjZWNC45NzI5MloiCiAgICAgICAgZmlsbD0iIzA3MjI1OSIKICAgICAgLz4KICAgICAgPHBhdGgKICAgICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICAgIGQ9Ik0yMi4wODIgMy40MzM1MUMyMi4wODIgMi42Nzc5OSAyMi4zMzY0IDIuMDQ4MDEgMjIuODQ0NSAxLjU0MTYzQzIzLjM1MjkgMS4wMzU5MyAyNC4wMDM3IDAuNzgyNzQ1IDI0Ljc5NzggMC43ODI3NDVDMjUuNTkxNyAwLjc4Mjc0NSAyNi4yNDI2IDEuMDM1OTMgMjYuNzUxMiAxLjU0MTYzQzI3LjI1OTMgMi4wNDgwMSAyNy41MTMzIDIuNjc3OTkgMjcuNTEzMyAzLjQzMzUxQzI3LjUxMzMgNC4yMDc2IDI3LjI1OTMgNC44NTQwNSAyNi43NTEyIDUuMzcyMzZDMjYuMjQyNSA1Ljg5MDM4IDI1LjU5MTcgNi4xNDg5NiAyNC43OTc4IDYuMTQ4OTZDMjQuMDAzNyA2LjE0ODk2IDIzLjM1MjggNS44OTAzOCAyMi44NDQ1IDUuMzcyMzZDMjIuMzM2NCA0Ljg1NDA1IDIyLjA4MiA0LjIwNzYgMjIuMDgyIDMuNDMzNTFaTTIzLjM5NjIgMy40MzM1MUMyMy4zOTYyIDMuODc5MDQgMjMuNTI4IDQuMjQ4OSAyMy43OTE5IDQuNTQ0NTRDMjQuMDU1NiA0LjgzOTQyIDI0LjM5MTQgNC45ODczOCAyNC43OTc5IDQuOTg3MzhDMjUuMjA0NCA0Ljk4NzM4IDI1LjUzOTQgNC44Mzk0MiAyNS44MDM0IDQuNTQ0NTRDMjYuMDY3MSA0LjI0ODkgMjYuMTk5MiAzLjg3OTA0IDI2LjE5OTIgMy40MzM1MUMyNi4xOTkyIDMuMDA3NTIgMjYuMDY3MSAyLjY1Mjc3IDI1LjgwMzQgMi4zNjk0NUMyNS41Mzk1IDIuMDg2MjIgMjUuMjA0NCAxLjk0NSAyNC43OTc5IDEuOTQ1QzI0LjM5MTQgMS45NDUgMjQuMDU1NyAyLjA4NjIyIDIzLjc5MTkgMi4zNjk0NUMyMy41MjggMi42NTI2NyAyMy4zOTYyIDMuMDA3NTIgMjMuMzk2MiAzLjQzMzUxWiIKICAgICAgICBmaWxsPSIjMDcyMjU5IgogICAgICAvPgogICAgICA8cGF0aAogICAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgZD0iTTI4LjExMzMgNi4wNjE5MUwyOC41NDE1IDAuODcwMzMxSDI5LjkyMTRMMzAuNjc2NCAzLjA2Mjg1TDMwLjkzNzcgMy45MjAwM0gzMC45NTI1QzMxLjA0OTMgMy41NzE0NCAzMS4xMzYzIDMuMjg1NTIgMzEuMjE0MSAzLjA2Mjg1TDMxLjk2ODkgMC44NzAzMzFIMzMuMzQ4OEwzMy43Njk5IDYuMDYxOTFIMzIuNDk5NkwzMi4zMzk1IDMuNzIzODNDMzIuMzI5NiAzLjYwNzU0IDMyLjMyNTEgMy40NzcxOSAzMi4zMjUxIDMuMzMxNzNDMzIuMzI1MSAzLjE4NjI3IDMyLjMyNzEgMy4wNzAzNiAzMi4zMzIgMi45ODI4NUwzMi4zMzk0IDIuODUyNkgzMi4zMjVDMzIuMjA4NiAzLjIxNTUzIDMyLjExMTcgMy41MDU3OCAzMi4wMzQ1IDMuNzIzNzRMMzEuNDkgNS4yMjY4OEgzMC40MDA4TDI5Ljg1NjEgMy43MjM3NEwyOS41NjU1IDIuODUyNkgyOS41NTA4QzI5LjU3MDEgMy4xNzIwMiAyOS41NzAxIDMuNDYyMzcgMjkuNTUwOCAzLjcyMzc0TDI5LjM5MTQgNi4wNjE4MkgyOC4xMTMzVjYuMDYxOTFaIgogICAgICAgIGZpbGw9IiMwNzIyNTkiCiAgICAgIC8+CiAgICAgIDxwYXRoCiAgICAgICAgZmlsbC1ydWxlPSJldmVub2RkIgogICAgICAgIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgICBkPSJNMTcuOTkyMiAzOC4zMDk2QzE4LjM5MzEgMzcuOTkzMSAxOC43ODEgMzcuNjY0NSAxOS4xNDQ2IDM3LjMzNTFDMTkuNDg3OCAzNy4wMjQyIDE5LjgzIDM2LjY4OTUgMjAuMTU3OCAzNi4zNDQ1QzIyLjM2OTcgMzQuMDE2NSAyMy45MDkyIDMxLjMwMDEgMjQuOTIxMyAyOC4zNzk2QzI2LjA5MDEgMjUuMDA3MyAyNi41NjYgMjEuMzI2MyAyNi41NjYgMTcuNjI2MlYxNS40MjA3SDE4LjIwNTFWMTEuMzc2MUgzMC42MTA2VjE3LjYyNjJDMzAuNjEwNiAyNS40OTIzIDI4LjYxNDkgMzMuMzA3OCAyMy4wODU0IDM5LjEyOEMyMi42NjE2IDM5LjU3NCAyMi4xNjEgNDAuMDU0NyAyMS42MTA0IDQwLjUzOTFMMjEuMDg1NCA0MC4yMzIzTDIwLjQyMzYgMzkuODQ2OEMxOS41NTg0IDM5LjM2NTYgMTguNzQ4OSAzOC44NTI3IDE3Ljk5MjIgMzguMzA5N1YzOC4zMDk2Wk0xOC4zMzU5IDQyLjk5NUMxOC40NzIgNDIuOTEwNSAxOC42MDggNDIuODIzNCAxOC43NDQgNDIuNzM0NEMxOC41OTg1IDQyLjgxMSAxOC40NTM3IDQyLjg4MzggMTguMzA5OSA0Mi45NTI5TDE4LjMzNTkgNDIuOTk1WiIKICAgICAgICBmaWxsPSIjRkYwMEE2IgogICAgICAvPgogICAgICA8cGF0aAogICAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgZD0iTTE3Ljk5MjIgMzguMzA5NUMxOC4zOTMgMzcuOTkzMSAxOC43ODEgMzcuNjY0NSAxOS4xNDQ2IDM3LjMzNTFDMTkuNDg3OCAzNy4wMjQxIDE5LjgzIDM2LjY4OTUgMjAuMTU3OSAzNi4zNDQ1QzIyLjM2OTcgMzQuMDE2NSAyMy45MDkxIDMxLjMwMDEgMjQuOTIxMiAyOC4zNzk2QzI2LjA5MDEgMjUuMDA3NCAyNi41NjU5IDIxLjMyNjMgMjYuNTY1OSAxNy42MjYyVjE1LjQyMDdIMzAuNjEwNlYxNy42MjYyQzMwLjYxMDYgMjUuNDkyNCAyOC42MTUgMzMuMzA3OCAyMy4wODUzIDM5LjEyOEMyMi42NjE2IDM5LjU3NCAyMi4xNjEgNDAuMDU0NyAyMS42MTAzIDQwLjUzOUwyMS4wODUzIDQwLjIzMjRMMjAuNDIzNiAzOS44NDY4QzE5LjU1ODQgMzkuMzY1NiAxOC43NDg5IDM4Ljg1MjcgMTcuOTkyMiAzOC4zMDk2VjM4LjMwOTVaIgogICAgICAgIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xNjU4XzQ1NDA4KSIKICAgICAgLz4KICAgICAgPHBhdGgKICAgICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICAgIGQ9Ik0xMS44MDQ3IDExLjM3NTlWMzkuMjM3MUgxNS44Njk2VjExLjM3NTlIMTEuODA0N1oiCiAgICAgICAgZmlsbD0idXJsKCNwYWludDFfbGluZWFyXzE2NThfNDU0MDgpIgogICAgICAvPgogICAgICA8cGF0aAogICAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgICAgZD0iTTIwLjY3NjUgMzAuNTAwNlYzMS41ODk0SDE4LjU2MDVWMzIuMDAwN0gyMS4wMzMyVjMwLjUwMDZIMjAuNjc2NVpNMjAuNjg3IDI4LjI4MDVWMjkuNDE0NEgxOS45NDI2VjI4LjM0NzJIMTkuNjExVjI5LjQxNDRIMTguOTA2OFYyOC4yODA1SDE4LjU2MDVWMjkuODIzOEgyMS4wMzMyVjI4LjI4MDVIMjAuNjg3Wk0yMS4wMzMyIDI3LjI3N0wyMC4zNDg3IDI3LjA1NzRWMjYuMTg5OUwyMS4wMzMyIDI1Ljk3MDRWMjUuNTM1N0wxOC41NjA1IDI2LjM4NzFWMjYuODQ1M0wyMS4wMzMyIDI3LjY5NjdWMjcuMjc2OVYyNy4yNzdaTTE4Ljk4NzkgMjYuNjEzNkwyMC4wMzM0IDI2LjI4MlYyNi45NjUzTDE4Ljk4NzkgMjYuNjMyMVYyNi42MTM2Wk0xOS4yNjczIDIzLjA2ODlDMTkuMTU5OCAyMy4wODI1IDE5LjA2MDMgMjMuMTEyOCAxOC45NjggMjMuMTYxQzE4Ljg3NjYgMjMuMjA5OCAxOC43OTYxIDIzLjI3NDIgMTguNzI4MSAyMy4zNTQ1QzE4LjY2MDIgMjMuNDM0MyAxOC42MDY5IDIzLjUyOTUgMTguNTY4NiAyMy42Mzk1QzE4LjUzMSAyMy43NDk2IDE4LjUxMTcgMjMuODcyMSAxOC41MTE3IDI0LjAwNzVDMTguNTExNyAyNC4yMjIgMTguNTU3NCAyNC40MDYyIDE4LjY0OTYgMjQuNTU5NkMxOC43NDExIDI0LjcxMjkgMTguODcwMyAyNC44MzA0IDE5LjAzNzkgMjQuOTEyQzE5LjIwNDkgMjQuOTkzOCAxOS40MDE1IDI1LjAzNDYgMTkuNjI3OSAyNS4wMzQ2SDE5Ljk1MzZDMjAuMTI1IDI1LjAzNDYgMjAuMjgwOCAyNS4wMTIyIDIwLjQxOTkgMjQuOTY4M0MyMC41NTk1IDI0LjkyNDUgMjAuNjc4MyAyNC44NTkgMjAuNzc2NiAyNC43NzE5QzIwLjg3NTYgMjQuNjg0NiAyMC45NTEgMjQuNTc3MSAyMS4wMDM1IDI0LjQ0ODRDMjEuMDU2MSAyNC4zMTk5IDIxLjA4MjEgMjQuMTcxNCAyMS4wODIxIDI0LjAwMzlDMjEuMDgyMSAyMy44NDY5IDIxLjA1OTggMjMuNzA5NiAyMS4wMTYgMjMuNTkxNUMyMC45NzIgMjMuNDc0MSAyMC45MTA5IDIzLjM3NTEgMjAuODMyMyAyMy4yOTU0QzIwLjc1MzcgMjMuMjE1NyAyMC42NjIzIDIzLjE1NTYgMjAuNTU3OCAyMy4xMTU1QzIwLjQ1MzQgMjMuMDc0NiAyMC4zNDE0IDIzLjA1NDkgMjAuMjIxNCAyMy4wNTQ5SDE5LjcxOTlWMjQuMDE4MkgyMC4wNDM4VjIzLjQ0OTNIMjAuMjM5OEMyMC4zMzI2IDIzLjQ0OTMgMjAuNDE2IDIzLjQ3MDQgMjAuNDg5NyAyMy41MTEyQzIwLjU2MzMgMjMuNTUxOSAyMC42MjE5IDIzLjYxMzIgMjAuNjY1MyAyMy42OTQ4QzIwLjcwOTIgMjMuNzc2NCAyMC43MzA3IDIzLjg3OTEgMjAuNzMwNyAyNC4wMDIyQzIwLjczMDcgMjQuMTM3NCAyMC42OTg2IDI0LjI1MDggMjAuNjM1NSAyNC4zNDI5QzIwLjU3MTkgMjQuNDM0MyAyMC40ODIxIDI0LjUwMzcgMjAuMzY1MyAyNC41NUMyMC4yNDkxIDI0LjU5NjQgMjAuMTExMiAyNC42MTk4IDE5Ljk1MTcgMjQuNjE5OEgxOS42Mjg5QzE5LjM4NzggMjQuNjE5OCAxOS4xOTk4IDI0LjU2NjYgMTkuMDY1IDI0LjQ2MDNDMTguOTMwMyAyNC4zNTQgMTguODYyOCAyNC4yMDU2IDE4Ljg2MjggMjQuMDE0NUMxOC44NjI4IDIzLjk0MjIgMTguODcyNyAyMy44NzYgMTguODkxOCAyMy44MTY3QzE4LjkxMSAyMy43NTY3IDE4LjkzODkgMjMuNzAzNSAxOC45NzQxIDIzLjY1NzhDMTkuMDA5OSAyMy42MTIgMTkuMDUyNyAyMy41NzM3IDE5LjEwMjEgMjMuNTQyOEMxOS4xNTE1IDIzLjUxMTkgMTkuMjA2NiAyMy40ODk2IDE5LjI2NzEgMjMuNDc0OFYyMy4wNjkyTDE5LjI2NzMgMjMuMDY4OVpNMjAuNzI3MiAyMS4zMDQzQzIwLjcyNzIgMjEuNDczOCAyMC42NzY1IDIxLjYwOTEgMjAuNTc1IDIxLjcxMTFDMjAuNDczNiAyMS44MTMyIDIwLjMzMiAyMS44NjM5IDIwLjE1MDkgMjEuODYzOUgxOC41NjA1VjIyLjI3NThIMjAuMThDMjAuMzU5OSAyMi4yNzU4IDIwLjUxODIgMjIuMjM1NiAyMC42NTM2IDIyLjE1NTJDMjAuNzg5NSAyMi4wNzQ4IDIwLjg5NDggMjEuOTYxNiAyMC45Njk1IDIxLjgxNjNDMjEuMDQ0OCAyMS42NzEgMjEuMDgyMSAyMS41MDA0IDIxLjA4MjEgMjEuMzA0M0MyMS4wODIxIDIxLjEwNzkgMjEuMDQ0OSAyMC45MzY1IDIwLjk2OTUgMjAuNzkxOEMyMC44OTQ4IDIwLjY0NzIgMjAuNzg5NSAyMC41MzQ2IDIwLjY1MzYgMjAuNDU0M0MyMC41MTgyIDIwLjM3MzkgMjAuMzU5OSAyMC4zMzM3IDIwLjE4IDIwLjMzMzdIMTguNTYwNVYyMC43NDQ5SDIwLjE1MDlDMjAuMzMyMSAyMC43NDQ5IDIwLjQ3MzcgMjAuNzk1NyAyMC41NzUgMjAuODk3QzIwLjY3NjUgMjAuOTk4NCAyMC43MjcyIDIxLjEzNDQgMjAuNzI3MiAyMS4zMDQ0VjIxLjMwNDNaTTIwLjY4NyAxNy45MTE3VjE5LjA0NTdIMTkuOTQyNlYxNy45Nzg1SDE5LjYxMVYxOS4wNDU3SDE4LjkwNjhWMTcuOTExN0gxOC41NjA1VjE5LjQ1NUgyMS4wMzMyVjE3LjkxMTdIMjAuNjg3WiIKICAgICAgICBmaWxsPSIjRTUwOTdGIgogICAgICAvPgogICAgICA8cGF0aAogICAgICAgIGQ9Ik0xNS4xNTkyIDE1LjQyMDZIOC45MTMzN0g3LjIwNDg5VjE3LjYyNjFMNy4xOTY5OSAxNy42MzRDNy4xNzU4MiAyMi43MTY2IDcuOTUzODYgMjcuMzEzOSA5LjgzOTU3IDMxLjIyNzZDMTEuNjg5MiAzNS4wNjYyIDE0LjYzNTYgMzguMjg0NSAxOC45ODQxIDQwLjcwMjJMMTkuNjQ1OCA0MS4wODc3QzE5LjkxMDQgNDEuMjQyOCAyMC4yMDY5IDQxLjQxNjYgMjAuNDEzNSA0MS41MzQ1QzE5LjI2NTIgNDIuNDMzNiAxOC4wMDU0IDQzLjI2OTkgMTYuODE5OSA0My44MzI1QzE0LjgxMzcgNDIuOTcwMSAxMi42NDU0IDQxLjM0ODggMTEuMDk2OCAzOS44NjU3QzEwLjE0MDEgMzguOTI1MiA5LjI4MDY0IDM3LjkyNzkgOC41MTIxMiAzNi44NzY4QzQuNTI5ODcgMzEuMzY3IDMuMTYwMTYgMjQuMzk2IDMuMTYwMTYgMTcuNjI2VjExLjM3NThIOC45MTMzN0gxNS4xNTkySDE1Ljg3MDVWMTUuNDIwNUgxNS4xNTkyVjE1LjQyMDZaIgogICAgICAgIGZpbGw9IiMwMEU1RUQiCiAgICAgIC8+CiAgICAgIDxwYXRoCiAgICAgICAgZD0iTTQ0LjU5NzcgMjUuOTYwN0M0NC41OTc3IDIyLjkzMTkgNDUuNjIwNCAyMC4zODk4IDQ3LjY2NTggMTguMzM0NkM0OS43MTEzIDE2LjI3OTQgNTIuMjk3NiAxNS4yNTE2IDU1LjQyNDcgMTUuMjUxNkM1OC41NzE2IDE1LjI1MTYgNjEuMTYyNyAxNi4yNzQzIDYzLjE5ODMgMTguMzE5OEM2NS4yMzM5IDIwLjM2NTIgNjYuMjUxOCAyMi45MTIyIDY2LjI1MTggMjUuOTYwN0M2Ni4yNTE4IDI4LjM5OTQgNjUuNDg0NyAzMC42MTIxIDYzLjk1MDcgMzIuNTk4NUw2Ni4zMTA4IDM0LjcyMjZMNjQuMTI3NyAzNy4xNDE3TDYxLjgyNjYgMzQuODQwNkM1OS45OTc1IDM2LjIxNzMgNTcuODYzNiAzNi45MDU3IDU1LjQyNDggMzYuOTA1N0M1Mi4yOTc3IDM2LjkwNTcgNDkuNzExNCAzNS44NTM1IDQ3LjY2NTkgMzMuNzQ5MUM0NS42MjA1IDMxLjY0NDYgNDQuNTk3OCAyOS4wNDg0IDQ0LjU5NzggMjUuOTYwN0g0NC41OTc3Wk00OC41MjE0IDI1Ljk2MDdDNDguNTIxNCAyOC4wODQ4IDQ5LjE4MDMgMjkuODU5NyA1MC40OTggMzEuMjg1N0M1MS44MTU3IDMyLjcxMTYgNTMuNDU3OSAzMy40MjQ2IDU1LjQyNDcgMzMuNDI0NkM1Ni44NDA3IDMzLjQyNDYgNTguMDYwMyAzMy4wNTA5IDU5LjA4MjkgMzIuMzAzNkw1Ni43NTI0IDMwLjEyMDVMNTguOTA2IDI3LjczMDlMNjEuMTc3NSAzMC4wMDI1QzYxLjk0NDYgMjguODAyOCA2Mi4zMjgxIDI3LjQ1NTUgNjIuMzI4MSAyNS45NjA4QzYyLjMyODEgMjMuODk1NyA2MS42NjkyIDIyLjE3NDggNjAuMzUxNSAyMC43OThDNTkuMDMzNyAxOS40MjE0IDU3LjM5MTUgMTguNzMzIDU1LjQyNDcgMTguNzMzQzUzLjQ1NzkgMTguNzMzIDUxLjgxNTcgMTkuNDIxNCA1MC40OTggMjAuNzk4QzQ5LjE4MDMgMjIuMTc0OCA0OC41MjE0IDIzLjg5NTcgNDguNTIxNCAyNS45NjA4VjI1Ljk2MDdaTTY4LjI1NzggMzAuMzU2M1YyOS4xNDY4SDcyLjAzNDFWMzAuMTIwNEM3Mi4wMzQxIDMxLjA2NDQgNzIuMjYwMiAzMS44NTExIDcyLjcxMjYgMzIuNDgwNEM3My4xNjQ5IDMzLjEwOTggNzMuODUzMyAzMy40MjQ1IDc0Ljc3NzcgMzMuNDI0NUM3NS41ODQxIDMzLjQyNDUgNzYuMjQyOCAzMy4xNjg4IDc2Ljc1NDMgMzIuNjU3NUM3Ny4yNjU3IDMyLjE0NiA3Ny41MjE0IDMxLjM1OTQgNzcuNTIxNCAzMC4yOTczVjE4Ljg4MDJINzIuMDkzMlYxNS42MDU3SDgxLjI5NzVWMzAuMzU2M0M4MS4yOTc1IDMyLjUwMDEgODAuNjUzNSAzNC4xMjc2IDc5LjM2NTIgMzUuMjM4OEM3OC4wNzcgMzYuMzUgNzYuNTQ3OSAzNi45MDU2IDc0Ljc3NzggMzYuOTA1NkM3Mi45ODggMzYuOTA1NiA3MS40NTQgMzYuMzQ1IDcwLjE3NTUgMzUuMjI0QzY4Ljg5NzEgMzQuMTAyOSA2OC4yNTc5IDMyLjQ4MDMgNjguMjU3OSAzMC4zNTYzTDY4LjI1NzggMzAuMzU2M1oiCiAgICAgICAgZmlsbD0iIzA3MjI1OSIKICAgICAgLz4KICAgICAgPHBhdGgKICAgICAgICBkPSJNOTMuNTcwMyAzNi41NTE4VjE1LjYwNTlIOTcuMzc1OVYzMy4yNzcySDEwNi40MzNWMzYuNTUxOEg5My41NzAzWiIKICAgICAgICBmaWxsPSIjMDcyMjU5IgogICAgICAvPgogICAgICA8cGF0aAogICAgICAgIGQ9Ik0xMDkuMzgzIDM2LjU1MThWMTUuNjA1OUgxMjEuOTIxVjE4Ljg4MDRIMTEzLjE4OVYyNC4zNjc3SDEyMC4yMzlWMjcuNjQyM0gxMTMuMTg5VjMzLjI3NzJIMTIyLjM5M1YzNi41NTE4SDEwOS4zODNaIgogICAgICAgIGZpbGw9IiMwNzIyNTkiCiAgICAgIC8+CiAgICAgIDxwYXRoCiAgICAgICAgZD0iTTEyNC4yMTkgMzYuNTUxOEwxMzEuNTY1IDE1LjYwNTlIMTM1LjU3N0wxNDIuOTIzIDM2LjU1MThIMTM5LjAyOUwxMzcuMjI5IDMxLjE4MjZIMTI5Ljg4M0wxMjguMTEzIDM2LjU1MThIMTI0LjIxOUgxMjQuMjE5Wk0xMzAuODI3IDI4LjA4NDlIMTM2LjI4NUwxMzQuNDI2IDIyLjQ3OTZMMTMzLjYgMTkuMjM0NEgxMzMuNTQxQzEzMy4yMjcgMjAuNjExMiAxMzIuOTUxIDIxLjY5MjggMTMyLjcxNSAyMi40Nzk2TDEzMC44MjcgMjguMDg0OVoiCiAgICAgICAgZmlsbD0iIzA3MjI1OSIKICAgICAgLz4KICAgICAgPHBhdGgKICAgICAgICBkPSJNMTQzLjQ2MSAyNi4wNDkyQzE0My40NjEgMjMuMDAwNyAxNDQuNDg5IDIwLjQzOSAxNDYuNTQ0IDE4LjM2NDFDMTQ4LjU5OSAxNi4yODkyIDE1MS4xNzEgMTUuMjUxNiAxNTQuMjU4IDE1LjI1MTZDMTU3LjQwNSAxNS4yNTE2IDE2MC4wMDEgMTYuMTM2NyAxNjIuMDQ3IDE3LjkwNjhMMTYwLjE1OSAyMC43Mzg5QzE1OS41MSAyMC4xNDg5IDE1OC42NjQgMTkuNjY3MSAxNTcuNjIyIDE5LjI5MzRDMTU2LjU3OSAxOC45MTk4IDE1NS41NjYgMTguNzMyOSAxNTQuNTgzIDE4LjczMjlDMTUyLjMyMSAxOC43MzI5IDE1MC41NTYgMTkuNDIxMyAxNDkuMjg3IDIwLjc5NzlDMTQ4LjAxOSAyMi4xNzQ3IDE0Ny4zODUgMjMuODg1NyAxNDcuMzg1IDI1LjkzMTJDMTQ3LjM4NSAyOC4xNTM2IDE0OC4wNTMgMjkuOTU4MiAxNDkuMzkxIDMxLjM0NDdDMTUwLjcyOCAzMi43MzEyIDE1Mi40IDMzLjQyNDYgMTU0LjQwNiAzMy40MjQ2QzE1Ni4zOTIgMzMuNDI0NiAxNTguMTQzIDMyLjY5NjggMTU5LjY1NyAzMS4yNDE1VjI4Ljc5MjlIMTU2LjQ0MlYyNS41MTgzSDE2My4wNzlWMzYuNTUxOEgxNTkuODM0VjM1LjU0ODhMMTU5Ljg2NCAzNC42NjM3SDE1OS44MDVDMTU5LjExNiAzNS4zMzI1IDE1OC4yMjYgMzUuODczMiAxNTcuMTM1IDM2LjI4NjNDMTU2LjA0MyAzNi42OTkzIDE1NC45MDcgMzYuOTA1OSAxNTMuNzI4IDM2LjkwNTlDMTUwLjg3NiAzNi45MDU5IDE0OC40NTIgMzUuODk3OSAxNDYuNDU1IDMzLjg4MkMxNDQuNDU5IDMxLjg2NiAxNDMuNDYxIDI5LjI1NTEgMTQzLjQ2MSAyNi4wNDk0VjI2LjA0OTJaIgogICAgICAgIGZpbGw9IiMwNzIyNTkiCiAgICAgIC8+CiAgICAgIDxwYXRoCiAgICAgICAgZD0iTTE2Ni43NTQgMjkuMDI4OVYxNS42MDU3SDE3MC41NlYyOC45OTk0QzE3MC41NiAzMC4zOTU4IDE3MC45NzggMzEuNDgyNSAxNzEuODEzIDMyLjI1OTRDMTcyLjY0OSAzMy4wMzYzIDE3My43NzUgMzMuNDI0NyAxNzUuMTkxIDMzLjQyNDdDMTc2LjYwNyAzMy40MjQ3IDE3Ny43MzMgMzMuMDM2MyAxNzguNTY5IDMyLjI1OTRDMTc5LjQwNSAzMS40ODI1IDE3OS44MjMgMzAuMzk1OSAxNzkuODIzIDI4Ljk5OTRWMTUuNjA1N0gxODMuNjI5VjI5LjAyODlDMTgzLjYyOSAzMS4zNjkzIDE4Mi44NTcgMzMuMjY3MiAxODEuMzEzIDM0LjcyMjdDMTc5Ljc2OSAzNi4xNzgxIDE3Ny43MzggMzYuOTA1OCAxNzUuMjIxIDM2LjkwNThDMTcyLjY4NCAzNi45MDU4IDE3MC42MzggMzYuMTc4MSAxNjkuMDg1IDM0LjcyMjdDMTY3LjUzMSAzMy4yNjczIDE2Ni43NTQgMzEuMzY5NCAxNjYuNzU0IDI5LjAyODlIMTY2Ljc1NFoiCiAgICAgICAgZmlsbD0iIzA3MjI1OSIKICAgICAgLz4KICAgICAgPHBhdGgKICAgICAgICBkPSJNMTg2Ljk4OCAzNi41NTE4VjE1LjYwNTlIMTk5LjUyNlYxOC44ODA0SDE5MC43OTRWMjQuMzY3N0gxOTcuODQ1VjI3LjY0MjNIMTkwLjc5NFYzMy4yNzcySDE5OS45OThWMzYuNTUxOEgxODYuOTg4WiIKICAgICAgICBmaWxsPSIjMDcyMjU5IgogICAgICAvPgogICAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQKICAgICAgICAgIGlkPSJwYWludDBfbGluZWFyXzE2NThfNDU0MDgiCiAgICAgICAgICB4MT0iMjQuMzAxNCIKICAgICAgICAgIHkxPSIxNS40MjA2IgogICAgICAgICAgeDI9IjI0LjMwMTQiCiAgICAgICAgICB5Mj0iNDAuNTM4OSIKICAgICAgICAgIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIgogICAgICAgID4KICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM0RjAwNTkiIC8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuMjUwOTgiIHN0b3AtY29sb3I9IiNBMTAwN0QiIC8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuNzAxOTYxIiBzdG9wLWNvbG9yPSIjRjQwMEExIiAvPgogICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkYwMEE2IiAvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgPGxpbmVhckdyYWRpZW50CiAgICAgICAgICBpZD0icGFpbnQxX2xpbmVhcl8xNjU4XzQ1NDA4IgogICAgICAgICAgeDE9IjEzLjgzNzIiCiAgICAgICAgICB5MT0iMzkuMjM3MSIKICAgICAgICAgIHgyPSIxMy44MzcyIgogICAgICAgICAgeTI9IjExLjM3NTkiCiAgICAgICAgICBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIKICAgICAgICA+CiAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMDU0Qjc3IiAvPgogICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjMyMTU2OSIgc3RvcC1jb2xvcj0iIzAzOThCMiIgLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC43Njg2MjciIHN0b3AtY29sb3I9IiMwMEU1RUQiIC8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMEU1RUQiIC8+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgPC9kZWZzPgogICAgPC9zdmc+Cg==" alt="QJ League">
+      <span class="brand__tag">Fantasy</span>
+    </a>
+
+    <nav class="nav" aria-label="Разделы">
+      <a href="fantasy.html" class="nav__link">Команда</a>
+      <a href="arena.html" class="nav__link is-current" aria-current="page">Арена</a>
+      <a href="#" class="nav__link">Predictor</a>
+      <a href="rating.html" class="nav__link">Рейтинг</a>
+      <a href="#" class="nav__link">Лиги</a>
+    </nav>
+
+    <div class="bar__side">
+      <div class="level" title="Уровень менеджера 12 · 340 из 500 XP">
+        <span class="level__num">12</span>
+        <span class="level__meta">
+          <span class="level__label">Уровень</span>
+          <span class="level__bar"><i style="width:68%"></i></span>
+        </span>
       </div>
 
-      <nav class="device-switch" aria-label="Предпросмотр версии">
-        <button class="device-switch__btn is-active" type="button" data-device="desktop" aria-pressed="true" title="Десктопная версия — 1440 px" aria-label="Десктопная версия">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </button>
-        <button class="device-switch__btn" type="button" data-device="tablet" aria-pressed="false" title="Планшетная версия — 834 px" aria-label="Планшетная версия">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.8 18.3h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </button>
-        <button class="device-switch__btn" type="button" data-device="phone" aria-pressed="false" title="Телефонная версия — 390 px" aria-label="Телефонная версия">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.8 18.3h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </button>
-      </nav>
-
-      <div class="topbar-right">
-        <span class="proto-badge">прототип</span>
-        <a class="back-link" href="../qjl-fantasy/QJL-Fantasy-3.1.html#rating">← Рейтинг</a>
+      <div class="lang" role="group" aria-label="Язык интерфейса">
+        <button class="lang__btn is-on" type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button class="lang__btn" type="button" data-lang="kz" aria-pressed="false">KZ</button>
+        <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+
+      <div class="deadline">
+        <span class="deadline__dot" aria-hidden="true"></span>
+        <span class="deadline__label">Тур 8 · дедлайн</span>
+        <b class="deadline__time" id="countdown">2 д 04:12</b>
+      </div>
+
+      <div class="device-switch" role="group" aria-label="Версия для просмотра">
+        <button class="device-switch__btn" type="button" data-device="desktop" aria-label="Десктоп" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="11" rx="1.6"/><path d="M7 17.2h6M10 14.6v2.6"/></svg>
+        </button>
+        <button class="device-switch__btn" type="button" data-device="tablet" aria-label="Планшет" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="1.8"/><path d="M9 15.4h2"/></svg>
+        </button>
+        <button class="device-switch__btn" type="button" data-device="phone" aria-label="Телефон" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2"/><path d="M9 15.6h2"/></svg>
+        </button>
+      </div>
+
+      <button class="avatar" type="button" aria-label="Профиль — Марат К.">МК</button>
     </div>
   </header>
 
@@ -4967,7 +5126,7 @@ body.has-device-preview {
         </div>
         <div class="match-kits" aria-label="Цвета фишек на поле">
           <span><i class="kit-dot kit-dot--home" aria-hidden="true"></i>Ты — синие</span>
-          <span><i class="kit-dot kit-dot--away" aria-hidden="true"></i>Соперник — белые</span>
+          <span><i class="kit-dot kit-dot--away" aria-hidden="true"></i>Соперник — тёмные</span>
         </div>
         <div class="match-team match-team--away">
           <span class="match-team-label">Соперник</span>
@@ -6785,16 +6944,16 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
 
   function drawPitch() {
     ctx.clearRect(0, 0, CW, CH);
-    ctx.fillStyle = '#050d09';
+    ctx.fillStyle = '#eef6ff';
     ctx.fillRect(0, 0, CW, CH);
 
     const stripes = 12;
     for (let i = 0; i < stripes; i += 1) {
-      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.042)';
+      ctx.fillStyle = i % 2 ? 'rgba(17,158,237,0.03)' : 'rgba(17,158,237,0.06)';
       ctx.fillRect(F.x, F.y + (i * F.h) / stripes, F.w, F.h / stripes + 1);
     }
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.strokeStyle = 'rgba(1,18,54,0.18)';
     ctx.lineWidth = pxUI(2);
     ctx.strokeRect(F.x, F.y, F.w, F.h);
 
@@ -6868,7 +7027,7 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
     ctx.save();
     ctx.beginPath();
     ctx.arc(x, y, radius + pxUI(3), 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillStyle = 'rgba(1,18,54,0.12)';
     ctx.fill();
 
     ctx.beginPath();
@@ -6876,7 +7035,7 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
     ctx.fillStyle = color;
     ctx.fill();
     ctx.lineWidth = pxUI(2);
-    ctx.strokeStyle = opts.stroke || 'rgba(255,255,255,0.55)';
+    ctx.strokeStyle = opts.stroke || 'rgba(1,18,54,0.18)';
     ctx.stroke();
 
     ctx.fillStyle = dark ? '#0b0b0d' : '#ffffff';
@@ -6886,7 +7045,7 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
     ctx.fillText(label, x, y + 0.5);
 
     ctx.font = '500 ' + pxUI(9) + 'px Jost, sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.62)';
+    ctx.fillStyle = 'rgba(1,18,54,0.72)';
     // у гостей подпись сверху: мяч всегда идёт впереди, по направлению атаки
     const nameY = opts.nameAbove ? y - radius - pxUI(9) : y + radius + pxUI(11);
     ctx.fillText(name, x, nameY);
@@ -6937,7 +7096,7 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
         positions[side][slot] = BASE[side][slot];
         drawToken(
           BASE[side][slot],
-          side === 'home' ? '#119eed' : '#e8e8ef',
+          side === 'home' ? '#119eed' : '#011236',
           initials(card),
           shortNick(card),
           {
@@ -7278,7 +7437,7 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
         if (!card) return;
         if (side === scene.attacking && slot === scene.attackerSlot && t > 3.5 && scene.event.result === 'goal') {
           const celebration = 1 + Math.sin(Math.min(1, (t - 3.5) / 0.7) * Math.PI) * 0.18;
-          drawToken(positions[side][slot], side === 'home' ? '#119eed' : '#e8e8ef', initials(card), shortNick(card), {
+          drawToken(positions[side][slot], side === 'home' ? '#119eed' : '#011236', initials(card), shortNick(card), {
             scale: celebration,
             darkText: side === 'away',
             nameAbove: true,
@@ -7288,7 +7447,7 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
         }
         drawToken(
           positions[side][slot],
-          side === 'home' ? '#119eed' : '#e8e8ef',
+          side === 'home' ? '#119eed' : '#011236',
           initials(card),
           shortNick(card),
           {
@@ -7351,7 +7510,7 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
     ctx.fillStyle = 'rgba(4,4,4,0.55)';
     ctx.fillRect(0, 0, CW, CH);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#011236';
     ctx.font = '900 ' + pxUI(40) + 'px "PF Din", Jost, sans-serif';
     ctx.fillText('СЕРИЯ ПЕНАЛЬТИ', CW / 2, CH / 2 - pxUI(120));
 
@@ -8277,6 +8436,42 @@ window.QJL_OPPONENT = ["akhmetov", "baizhanov", "doszhanov", "gabdullin", "ergal
     document.fonts.ready.then(() => {
       if (!el.screens.lineup.hidden) renderChemLinks();
     });
+  }
+})();
+
+/* ---------- общий хедер QJL Fantasy 3.1: язык и дедлайн ---------- */
+(function initShell() {
+  const buttons = [...document.querySelectorAll('[data-lang]')];
+  if (buttons.length) {
+    const names = { ru: 'Русский', kz: 'Қазақша', en: 'English' };
+    const apply = (code, announce) => {
+      buttons.forEach((b) => {
+        const on = b.dataset.lang === code;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      document.documentElement.lang = code;
+      try { localStorage.setItem('qjl.lang', code); } catch (e) {}
+      if (announce && typeof toast === 'function') toast('Язык интерфейса: ' + names[code]);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang, true)));
+    let saved = null;
+    try { saved = localStorage.getItem('qjl.lang'); } catch (e) {}
+    apply(saved && names[saved] ? saved : 'ru', false);
+  }
+
+  const clock = document.getElementById('countdown');
+  if (clock) {
+    const deadline = Date.now() + (2 * 24 * 60 + 4 * 60 + 12) * 60 * 1000;
+    const tick = () => {
+      const left = Math.max(0, deadline - Date.now());
+      const d = Math.floor(left / 86400000);
+      const h = Math.floor((left % 86400000) / 3600000);
+      const m = Math.floor((left % 3600000) / 60000);
+      clock.textContent = d ? `${d} д ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}` : 'скоро';
+    };
+    tick();
+    setInterval(tick, 1000);
   }
 })();
 
