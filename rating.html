@@ -1900,6 +1900,28 @@ body.is-dragging .tk { cursor: grabbing; }
   .rrow.is-flash { animation: none; }
 }
 
+/* ---------- позиция игрока на скамейке ---------- */
+
+.tk__pos {
+  position: absolute;
+  left: -9px;
+  bottom: -4px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-2);
+  color: var(--blue-d);
+  font: 700 10px/1.4 var(--font-ui);
+  letter-spacing: .02em;
+  box-shadow: 0 2px 6px -3px rgba(1, 18, 54, .35);
+}
+
+.tk--bench .tk__shirt { position: relative; }
+
+@media (max-width: 720px) {
+  .tk__pos { font-size: 9.5px; padding: 1px 4px; left: -7px; bottom: -3px; }
+}
+
 </style>
 <style>
 /* =====================================================================
@@ -2570,12 +2592,16 @@ function formChip(player) {
 
 function token(player, extraClass = '') {
   const cap = player.id === state.captain;
+  const benchPos = extraClass.includes('tk--bench')
+    ? `<span class="tk__pos">${POS[player.pos]}</span>`
+    : '';
   return `
     <button class="tk ${extraClass}" type="button" data-player="${player.id}" data-pos="${player.pos}"
             aria-label="${player.name}, ${POS[player.pos]}, ${player.pts} очков. Перетащите, чтобы поменять.">
       <span class="tk__shirt">
         ${shirtSvg(player)}
         <span class="tk__pts">${player.pts}</span>
+        ${benchPos}
         ${cap ? '<span class="tk__cap">K</span>' : ''}
         ${formChip(player)}
       </span>
@@ -2615,7 +2641,7 @@ function renderPitch() {
     });
   });
 
-  $('#bench').innerHTML = bench.slice(0, 4).map((p) => token(p)).join('');
+  $('#bench').innerHTML = bench.slice(0, 4).map((p) => token(p, 'tk--bench')).join('');
   $('#hudFormation').textContent = `Схема ${state.formation}`;
 }
 
