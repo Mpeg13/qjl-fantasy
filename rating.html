@@ -4340,6 +4340,26 @@ body.is-dragging .tk { cursor: grabbing; }
   .pitch-card__meta { gap: 3px 10px; font-size: 11px; }
 }
 
+/* Компактная таблица игроков: без колонки «Форма», остаются
+   Игрок · Поз. · Клуб · Очки · Цена · действие. */
+@media (max-width: 1080px) {
+  .plist-head {
+    grid-template-columns: minmax(0, 1fr) 36px 34px 40px 56px 24px;
+  }
+  .prow {
+    grid-template-columns: minmax(0, 1fr) 36px 34px 40px 56px 24px;
+  }
+  .plist-head__form,
+  .prow__form5 { display: none; }
+}
+
+@media (max-width: 560px) {
+  .prow {
+    grid-template-columns: minmax(0, 1fr) 24px 22px 26px 46px 22px;
+    gap: 4px;
+  }
+}
+
 </style>
 <style>
 /* QJ League Fantasy 3.1 — блок «Статистика» на странице команды */
@@ -6434,7 +6454,7 @@ body.has-device-preview { overflow: hidden; }
         </div>
         <div class="plist-head">
           <span>Игрок</span>
-          <span>Форма</span>
+          <span class="plist-head__form">Форма</span>
           <span>Поз.</span>
           <span>Клуб</span>
           <button class="plist-head__sort is-on is-desc" type="button" data-sort="pts" aria-pressed="true">
