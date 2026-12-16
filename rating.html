@@ -1626,6 +1626,14 @@ body.is-dragging .tk { cursor: grabbing; }
   margin-bottom: 18px;
 }
 
+.podium-title {
+  display: none;
+  margin: 0 0 10px;
+  color: var(--muted-2);
+  font: 700 12.5px/1 var(--font-display);
+  letter-spacing: .02em;
+}
+
 .pod {
   position: relative;
   display: grid;
@@ -1710,7 +1718,6 @@ body.is-dragging .tk { cursor: grabbing; }
 }
 
 .pod__chip--up { color: #7DFFC0; }
-.pod__chip--streak { color: #FFD37A; }
 
 /* ---------- панель фильтров ---------- */
 
@@ -2476,6 +2483,18 @@ body.is-dragging .tk { cursor: grabbing; }
   font: 700 10px/1 var(--font-ui);
 }
 
+.rating-modal__chip--cost {
+  border-color: rgba(17, 158, 237, .28);
+  background: rgba(17, 158, 237, .08);
+  color: var(--blue-d);
+}
+
+.rating-modal__chip--cost b {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 .rating-lineup {
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
@@ -2543,19 +2562,18 @@ body.is-dragging .tk { cursor: grabbing; }
 
 /* ---------- адаптив ---------- */
 
+/* Мобильная раскладка рейтинга действует и на планшете — до 1080px
+   (планшет в превью — 834px): тот же порядок блоков и компактная таблица. */
 @media (max-width: 1080px) {
-  .rgrid { grid-template-columns: 1fr; }
-  .rrail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 820px) {
+  .rgrid,
+  .rrail,
   .podium { grid-template-columns: 1fr; }
   .pod--1 { transform: none; order: -1; }
-  .rrail { grid-template-columns: 1fr 1fr; }
-  .me-card { grid-column: 1 / -1; }
+  #view-rating > .best-player { margin-bottom: 18px; }
+  .podium-title { display: block; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1080px) {
   .pod {
     grid-template-columns: 46px minmax(0, 1fr) auto;
     grid-template-areas: "avatar nick pts" "avatar club pts";
@@ -2575,7 +2593,7 @@ body.is-dragging .tk { cursor: grabbing; }
   .pod__meta { display: none; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1080px) {
   .rhead { flex-direction: column; align-items: stretch; gap: 12px; }
   .rhead .head__actions { display: flex; }
   .rboard__head,
@@ -8785,30 +8803,6 @@ body.has-device-preview { overflow: hidden; }
   line-height: 1.55;
 }
 
-.arena-hero__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.arena-hero__facts span {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .08);
-  color: rgba(255, 255, 255, .9);
-  font-size: 11.5px;
-}
-
-.arena-hero__facts b {
-  color: #FFFFFF;
-  font: 800 15px/1 var(--font-display);
-}
-
 .arena-hero__art {
   position: relative;
   display: flex;
@@ -8819,6 +8813,8 @@ body.has-device-preview { overflow: hidden; }
   min-height: 188px;
 }
 
+.arena-hero__art-arena,
+.arena-hero__art-leagues,
 .arena-hero__art-duel,
 .arena-hero__art-koth {
   display: flex;
@@ -8829,11 +8825,15 @@ body.has-device-preview { overflow: hidden; }
   width: 100%;
 }
 
+.arena-hero__art-arena[hidden],
+.arena-hero__art-leagues[hidden],
 .arena-hero__art-duel[hidden],
 .arena-hero__art-koth[hidden] {
   display: none;
 }
 
+.arena-arena-hero,
+.arena-leagues-hero,
 .arena-koth-hero {
   display: block;
   width: 100%;
@@ -8841,13 +8841,6 @@ body.has-device-preview { overflow: hidden; }
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 18px 24px rgba(1, 18, 54, .22));
-}
-
-.arena-koth-hero__label {
-  color: rgba(255, 255, 255, .74);
-  font: 700 9.5px/1 var(--font-ui);
-  letter-spacing: .08em;
-  text-transform: uppercase;
 }
 
 .arena-hero__mark {
@@ -8877,14 +8870,21 @@ body.has-device-preview { overflow: hidden; }
   font: 700 11px/1.2 var(--font-ui);
 }
 
-.arena-duel__team img {
+.arena-duel__avatar {
+  display: grid;
+  place-items: center;
   width: 58px;
   height: 58px;
-  padding: 9px;
   border-radius: 50%;
-  object-fit: contain;
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .7);
+  background: linear-gradient(135deg, #119EED, #00E5ED);
+  color: #042A5A;
+  font: 800 18px/1 var(--font-display);
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .7), 0 0 0 4px rgba(255, 255, 255, .12);
+}
+
+.arena-duel__avatar--alt {
+  background: linear-gradient(135deg, #FFD24A, #F4B100);
+  color: #3A2400;
 }
 
 .arena-duel__vs {
@@ -8907,13 +8907,6 @@ body.has-device-preview { overflow: hidden; }
 .arena-duel__score i {
   color: #00E5ED;
   font-style: normal;
-}
-
-.arena-duel__label {
-  color: rgba(255, 255, 255, .48);
-  font: 700 8.5px/1 var(--font-ui);
-  letter-spacing: .12em;
-  text-transform: uppercase;
 }
 
 /* ---------- toolbar ---------- */
@@ -9889,6 +9882,7 @@ body.has-device-preview { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-top: 14px;
   margin-bottom: 14px;
   padding: 0;
   border: 0;
@@ -11047,6 +11041,226 @@ body.has-device-preview { overflow: hidden; }
   color: var(--blue-d);
 }
 
+.arena-match-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arena-match-item.is-open .arena-match {
+  border-color: #CDE6FA;
+  background: #F8FCFF;
+}
+
+.arena-match-detail {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.arena-match-detail[hidden] {
+  display: none;
+}
+
+.arena-match-detail:not([hidden]) {
+  animation: arena-match-detail-in .18s ease;
+}
+
+@keyframes arena-match-detail-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.arena-match-detail__head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.arena-match-detail__team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.arena-match-detail__team + .arena-match-detail__team {
+  border-left: 1px solid var(--line);
+}
+
+.arena-match-detail__label {
+  color: var(--muted);
+  font: 700 8px/1.2 var(--font-ui);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.arena-match-detail__team .arena-last5 {
+  justify-content: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+  margin-top: 0;
+}
+
+.arena-match-detail__team .arena-last5__item {
+  min-width: 25px;
+  height: 18px;
+  padding: 0 3px;
+  font-size: 8px;
+}
+
+.arena-match-detail__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font: 800 12px/1.2 var(--font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arena-match-detail__total {
+  display: inline-flex;
+  min-width: 62px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font: 800 20px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-match-detail__total.is-higher {
+  background: #1FB56D;
+}
+
+.arena-match-detail__total.is-equal {
+  background: #F0BE32;
+  color: #3A2A00;
+}
+
+.arena-match-detail__total.is-lower {
+  background: #F25555;
+}
+
+.arena-match-detail__breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--muted);
+  font: 600 8.5px/1.2 var(--font-ui);
+}
+
+.arena-match-detail__breakdown b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.arena-match-detail__section {
+  padding: 8px 12px;
+  background: #F4F8FD;
+  color: var(--muted-2);
+  font: 700 8.5px/1 var(--font-display);
+  letter-spacing: .07em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.arena-match-detail__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.arena-match-detail__col {
+  min-width: 0;
+}
+
+.arena-match-detail__col + .arena-match-detail__col {
+  border-left: 1px solid var(--line);
+}
+
+.arena-match-player {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px 7px;
+  font-size: 10px;
+}
+
+.arena-match-player + .arena-match-player {
+  border-top: 1px solid var(--line);
+}
+
+.arena-match-player__pos {
+  flex: none;
+  width: 22px;
+  padding: 2px 3px;
+  border-radius: 4px;
+  background: #EEF4FB;
+  color: var(--blue-d);
+  font: 700 7px/1.1 var(--font-ui);
+  text-align: center;
+}
+
+.arena-match-player__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arena-match-player__points {
+  display: inline-flex;
+  min-width: 28px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: #EEF3FA;
+  color: var(--ink);
+  font: 800 8.5px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-match-player__points.is-higher {
+  background: #1FB56D;
+  color: #FFFFFF;
+}
+
+.arena-match-player__points.is-equal {
+  background: #F0BE32;
+  color: #3A2A00;
+}
+
+.arena-match-player__points.is-lower {
+  background: #F25555;
+  color: #FFFFFF;
+}
+
+.arena-match-player.is-out .arena-match-player__name {
+  color: var(--muted);
+}
+
+.arena-match-player.is-used {
+  background: #F7FDFB;
+}
+
+.arena-match-detail__note {
+  margin: 0;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 600 8.5px/1.3 var(--font-ui);
+}
+
 .arena-match--bye {
   display: flex;
   align-items: center;
@@ -11070,6 +11284,18 @@ body.has-device-preview { overflow: hidden; }
   grid-area: right;
   justify-content: flex-end;
   text-align: right;
+}
+
+.arena-match__player {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.arena-match__team--right .arena-form {
+  order: -1;
 }
 
 .arena-match__team b {
@@ -11190,56 +11416,6 @@ body.has-device-preview { overflow: hidden; }
 .arena-form__item.is-draw {
   background: #F0BE32;
   color: #4A3600;
-}
-
-/* ---------- rules block ---------- */
-
-.arena-rules {
-  margin-top: 28px;
-}
-
-.arena-rules__head {
-  margin-bottom: 12px;
-}
-
-.arena-rules__head .arena-kicker {
-  color: var(--blue-d);
-}
-
-.arena-rules__head h2 {
-  margin: 5px 0 0;
-  font: 800 24px/1.1 var(--font-display);
-}
-
-.arena-rules__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.arena-rules__grid article {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #FFFFFF;
-}
-
-.arena-rules__grid article > span {
-  color: var(--blue);
-  font: 800 10px/1 var(--font-display);
-  letter-spacing: .08em;
-}
-
-.arena-rules__grid h3 {
-  margin: 8px 0 6px;
-  font: 800 15px/1.2 var(--font-display);
-}
-
-.arena-rules__grid p {
-  margin: 0;
-  color: var(--muted-2);
-  font-size: 12.5px;
-  line-height: 1.55;
 }
 
 /* ---------- leagues ---------- */
@@ -11771,6 +11947,10 @@ body.arena-modal-open {
 /* ---------- responsive ---------- */
 
 @media (max-width: 1080px) {
+  #view-arena.is-detail .arena-hero {
+    display: none;
+  }
+
   .arena-detail__grid {
     grid-template-columns: 1fr;
   }
@@ -11814,9 +11994,6 @@ body.arena-modal-open {
     min-height: 150px;
   }
 
-  .arena-rules__grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 760px) {
@@ -12042,7 +12219,6 @@ body.arena-modal-open {
     max-height: 360px;
   }
 
-  .arena-table .arena-col-games,
   .arena-table .arena-col-wins,
   .arena-table .arena-col-draws,
   .arena-table .arena-col-losses {
@@ -12060,21 +12236,55 @@ body.arena-modal-open {
   }
 
   .arena-match {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas:
-      "left score"
-      "right score"
-      "more more";
-    gap: 9px 10px;
+      "left score right"
+      "more more more";
+    gap: 9px 8px;
+    align-items: start;
+  }
+
+  .arena-match__team {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 
   .arena-match__team--right {
+    align-items: flex-end;
     justify-content: flex-start;
-    text-align: left;
+    text-align: right;
+  }
+
+  .arena-match__team--right .arena-form {
+    order: 0;
+  }
+
+  .arena-match__center {
+    align-self: start;
   }
 
   .arena-match__score {
-    align-self: center;
+    gap: 4px;
+    font-size: 15px;
+  }
+
+  .arena-match__state {
+    font-size: 7px;
+  }
+
+  .arena-match .arena-form {
+    gap: 3px;
+  }
+
+  .arena-match .arena-form__item {
+    width: 17px;
+    height: 17px;
+  }
+
+  .arena-match .arena-form__item .arena-icon {
+    width: 9px;
+    height: 9px;
   }
 
   .arena-match__more {
@@ -12122,12 +12332,7 @@ body.arena-modal-open {
 }
 
 @media (max-width: 420px) {
-  .arena-hero__facts span {
-    font-size: 10.5px;
-    padding: 7px 10px;
-  }
-
-  .arena-duel__team img {
+  .arena-duel__avatar {
     width: 50px;
     height: 50px;
   }
@@ -12638,30 +12843,139 @@ body.arena-modal-open {
     <div class="arena-hero__copy">
       <span class="arena-kicker"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iNjAiIGhlaWdodD0iNTIiIHJ4PSI4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTQwIDE0djUyIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjYiLz4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iOSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik0xMCAzMGgxMHYyMEgxME03MCAzMEg2MHYyMGgxMCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt=""> QJ League Fantasy · Арена</span>
       <h1 id="arenaHeroTitle">Арена турниров</h1>
-      <p id="arenaHeroText">Привет! Это Арена фэнтези-турниров QJ League. Выбирай формат, собирай состав, участвуй и выигрывай. Каждая дуэль — шанс подняться выше.</p>
-      <div class="arena-hero__facts" id="arenaHeroFacts">
-        <span><b>2</b> турнира</span>
-        <span><b>3</b> формата</span>
-        <span><b>16</b> участников</span>
-        <span><b>3</b> очка за победу</span>
-      </div>
+      <p id="arenaHeroText">Привет! Это Арена фэнтези-турниров QJ League. Здесь H2H-дуэли, «Царь горы» и приватные лиги. Выбирай формат, собирай состав, участвуй и выигрывай.</p>
     </div>
     <div class="arena-hero__art" aria-hidden="true">
-      <div class="arena-hero__art-duel" id="arenaHeroDuel">
+      <div class="arena-hero__art-arena" id="arenaHeroArena">
+        <svg class="arena-arena-hero" viewBox="0 0 340 220" aria-hidden="true">
+          <defs>
+            <radialGradient id="arenaArtGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#C8F7FF" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#C8F7FF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="arenaArtCup" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF7C2"/>
+              <stop offset=".42" stop-color="#FFD34D"/>
+              <stop offset="1" stop-color="#B66D00"/>
+            </linearGradient>
+            <linearGradient id="arenaArtShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFE48A"/>
+              <stop offset="1" stop-color="#9A5A00"/>
+            </linearGradient>
+            <linearGradient id="arenaArtBeam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#D7FAFF" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#D7FAFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="230" cy="96" r="92" fill="url(#arenaArtGlow)" opacity=".55"/>
+          <path d="M86 0 8 170h56Z" fill="url(#arenaArtBeam)" opacity=".32"/>
+          <path d="M254 0 332 170h-56Z" fill="url(#arenaArtBeam)" opacity=".32"/>
+          <g fill="none" stroke="#B8F2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".68">
+            <path d="M18 58h30v34h-30"/>
+            <path d="M48 75h30"/>
+            <path d="M18 126h30v34h-30"/>
+            <path d="M48 143h30"/>
+            <path d="M78 75h30v68h-30"/>
+            <path d="M108 109h68"/>
+          </g>
+          <g fill="#BFF5FF">
+            <circle cx="18" cy="58" r="3.6"/>
+            <circle cx="18" cy="92" r="3.6"/>
+            <circle cx="18" cy="126" r="3.6"/>
+            <circle cx="18" cy="160" r="3.6"/>
+            <circle cx="78" cy="75" r="3.2"/>
+            <circle cx="78" cy="143" r="3.2"/>
+            <circle cx="176" cy="109" r="5.2" fill="#FFFFFF"/>
+          </g>
+          <ellipse cx="222" cy="177" rx="82" ry="16" fill="none" stroke="#C8F7FF" stroke-width="2" opacity=".25"/>
+          <ellipse cx="222" cy="80" rx="55" ry="70" fill="url(#arenaArtGlow)" opacity=".38"/>
+          <path d="M187 73c-22 0-23 34 0 42" fill="none" stroke="url(#arenaArtCup)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M257 73c22 0 23 34 0 42" fill="none" stroke="url(#arenaArtCup)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M186 64h72v24c0 30-16 49-36 49s-36-19-36-49Z" fill="url(#arenaArtCup)" stroke="#FFF8D8" stroke-width="1.5"/>
+          <path d="M186 64h72v11c-22 9-50 9-72 0Z" fill="#FFF6C4" opacity=".45"/>
+          <path d="M222 77l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3-9.3-4.9-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5Z" fill="#FFFBE3"/>
+          <rect x="213" y="136" width="18" height="15" rx="2" fill="url(#arenaArtShade)"/>
+          <path d="M197 157h50l9 15h-68Z" fill="url(#arenaArtShade)" stroke="#FFE79D" stroke-width="1.2"/>
+          <path d="M190 177h64" stroke="#FFE79D" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+          <g fill="#FFF7C8">
+            <circle cx="300" cy="60" r="2"/>
+            <circle cx="312" cy="86" r="1.4"/>
+            <circle cx="157" cy="42" r="1.5"/>
+            <circle cx="176" cy="26" r="1.1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="arena-hero__art-leagues" id="arenaHeroLeagues" hidden>
+        <svg class="arena-leagues-hero" viewBox="0 0 340 220" aria-hidden="true">
+          <defs>
+            <radialGradient id="leagueArtGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#C8F7FF" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#C8F7FF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="leagueArtShield" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7FE6FF"/>
+              <stop offset=".55" stop-color="#1D8FD1"/>
+              <stop offset="1" stop-color="#0A3E78"/>
+            </linearGradient>
+            <linearGradient id="leagueArtBadge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFF4B8"/>
+              <stop offset="1" stop-color="#F0B400"/>
+            </linearGradient>
+          </defs>
+          <circle cx="170" cy="110" r="100" fill="url(#leagueArtGlow)" opacity=".55"/>
+          <g fill="none" stroke="#B8F2FF" stroke-width="2" opacity=".4" stroke-linecap="round">
+            <path d="M65 60 130 84"/>
+            <path d="M275 60 210 84"/>
+            <path d="M65 150 130 136"/>
+            <path d="M275 150 210 136"/>
+          </g>
+          <g>
+            <circle cx="65" cy="60" r="21" fill="rgba(255,255,255,.14)" stroke="#9FE8FF" stroke-width="2"/>
+            <circle cx="65" cy="60" r="17" fill="#119EED"/>
+            <text x="65" y="65" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">А</text>
+          </g>
+          <g>
+            <circle cx="275" cy="60" r="21" fill="rgba(255,255,255,.14)" stroke="#9FE8FF" stroke-width="2"/>
+            <circle cx="275" cy="60" r="17" fill="#00B8D4"/>
+            <text x="275" y="65" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">Д</text>
+          </g>
+          <g>
+            <circle cx="65" cy="150" r="21" fill="rgba(255,255,255,.14)" stroke="#9FE8FF" stroke-width="2"/>
+            <circle cx="65" cy="150" r="17" fill="#E8247A"/>
+            <text x="65" y="155" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">М</text>
+          </g>
+          <g>
+            <circle cx="275" cy="150" r="21" fill="rgba(255,255,255,.14)" stroke="#9FE8FF" stroke-width="2"/>
+            <circle cx="275" cy="150" r="17" fill="#F0B400"/>
+            <text x="275" y="155" fill="#3A2400" font-family="Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">С</text>
+          </g>
+          <path d="M170 48l54 19v38c0 36-24 60-54 74-30-14-54-38-54-74V67Z" fill="url(#leagueArtShield)" stroke="#DFFBFF" stroke-width="2"/>
+          <path d="M170 62l41 14v29c0 27-18 46-41 58-23-12-41-31-41-58V76Z" fill="rgba(5,45,95,.35)" stroke="rgba(191,245,255,.35)" stroke-width="1.2"/>
+          <path d="M170 86l7.6 15.4 17 2.5-12.3 12 2.9 17-15.2-8-15.2 8 2.9-17-12.3-12 17-2.5Z" fill="url(#leagueArtBadge)"/>
+          <circle cx="300" cy="190" r="18" fill="rgba(3,44,95,.55)" stroke="#9FE8FF" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M300 180v20M290 190h20" stroke="#BFF5FF" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#FFF7C8">
+            <circle cx="305" cy="42" r="2"/>
+            <circle cx="45" cy="108" r="1.5"/>
+            <circle cx="318" cy="116" r="1.3"/>
+            <circle cx="150" cy="28" r="1.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="arena-hero__art-duel" id="arenaHeroDuel" hidden>
         <img class="arena-hero__mark" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDEiIGhlaWdodD0iNDIiIHZpZXdCb3g9IjAgMCA0MSA0MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEzMzhfNDE5KSI+CjxwYXRoIGQ9Ik0yNy43MjA3IDMxLjUxNjhDMzAuMDkzOSAzMS41MTY4IDMyLjAxNzggMjkuNjA2MiAzMi4wMTc4IDI3LjI0OTNDMzIuMDE3OCAyNC44OTI1IDMwLjA5MzkgMjIuOTgxOSAyNy43MjA3IDIyLjk4MTlDMjUuMzQ3NSAyMi45ODE5IDIzLjQyMzYgMjQuODkyNSAyMy40MjM2IDI3LjI0OTNDMjMuNDIzNiAyOS42MDYyIDI1LjM0NzUgMzEuNTE2OCAyNy43MjA3IDMxLjUxNjhaTTI3LjcyMDcgMzEuNTE2OEMyMS45OTEyIDMxLjUxNjggMjEuOTkxMiAzNC4wNjQzIDIxLjk5MTIgMzcuMjA2OE0yNy43MjA3IDMxLjUxNjhDMzMuNDUwMiAzMS42NDA1IDMzLjQ1MDIgMzQuMDY0MyAzMy40NTAyIDM3LjIwNjgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS4xODU0MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMy40OTUxIDEzLjM0MDZDMTUuODY4MyAxMy4zNDA2IDE3Ljc5MjIgMTEuNDI5OSAxNy43OTIyIDkuMDczMDhDMTcuNzkyMiA2LjcxNjIyIDE1Ljg2ODMgNC44MDU2IDEzLjQ5NTEgNC44MDU2QzExLjEyMTkgNC44MDU2IDkuMTk4IDYuNzE2MjIgOS4xOTggOS4wNzMwOEM5LjE5OCAxMS40Mjk5IDExLjEyMTkgMTMuMzQwNiAxMy40OTUxIDEzLjM0MDZaTTEzLjQ5NTEgMTMuMzQwNkM3Ljc2NTYyIDEzLjM0MDYgNy43NjU2MiAxNS44ODggNy43NjU2MiAxOS4wMzA1TTEzLjQ5NTEgMTMuMzQwNkMxOS4yMjQ2IDEzLjQ2NDMgMTkuMjI0NiAxNS44ODggMTkuMjI0NiAxOS4wMzA1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuMTg1NDEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSIxLjY0MTE2IiB5PSIxLjg0MTk3IiB3aWR0aD0iMzguMzI4MyIgaGVpZ2h0PSIzOC4zMjgzIiByeD0iMTAuMDc2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuOTc1NjgiLz4KPC9nPgo8bGluZSB4MT0iNC45NzkwMSIgeTE9IjM2Ljc4NSIgeDI9IjM2Ljk4NTEiIHkyPSI1LjE3NDAyIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuMTg1NDEiLz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTMzOF80MTkiPgo8cmVjdCB3aWR0aD0iNDAuMzA0IiBoZWlnaHQ9IjQwLjMwNCIgZmlsbD0id2hpdGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNjUzMzIgMC44NTQxMjYpIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==" alt="">
         <div class="arena-duel">
           <div class="arena-duel__team">
-            <img src="data:image/webp;base64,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" alt="">
-            <span>Кайрат</span>
+            <span class="arena-duel__avatar">А</span>
+            <span>Арман</span>
           </div>
           <div class="arena-duel__vs">VS</div>
           <div class="arena-duel__team">
-            <img src="data:image/webp;base64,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" alt="">
-            <span>Астана</span>
+            <span class="arena-duel__avatar arena-duel__avatar--alt">Д</span>
+            <span>Данияр</span>
           </div>
         </div>
         <div class="arena-duel__score"><b>96</b><i>:</i><b>91</b></div>
-        <span class="arena-duel__label">пример дуэли</span>
       </div>
       <div class="arena-hero__art-koth" id="arenaHeroKoth" hidden>
         <svg class="arena-koth-hero" viewBox="0 0 340 220" aria-hidden="true">
@@ -12715,7 +13029,6 @@ body.arena-modal-open {
             <circle cx="58" cy="76" r="1.4"/>
           </g>
         </svg>
-        <span class="arena-koth-hero__label">4 тура · 50 → 25 → 10 → 1</span>
       </div>
     </div>
   </section>
@@ -12783,30 +13096,6 @@ body.arena-modal-open {
     </section>
   </section>
 
-  <section class="arena-rules" id="arenaH2HRules">
-    <div class="arena-rules__head">
-      <span class="arena-kicker">Как устроено</span>
-      <h2>Логика H2H</h2>
-    </div>
-    <div class="arena-rules__grid">
-      <article>
-        <span>01</span>
-        <h3>Очки</h3>
-        <p>Победа — 3 очка, ничья — 1, поражение — 0. При равенстве очков выше команда с большей суммой фэнтези-очков.</p>
-      </article>
-      <article>
-        <span>02</span>
-        <h3>Турнир</h3>
-        <p>Каждый из двух турниров — отдельная H2H-лига на 16 участников. В туре участники разбиваются на пары: победа приносит 3 очка, ничья — 1.</p>
-      </article>
-      <article>
-        <span>03</span>
-        <h3>Победитель</h3>
-        <p>Первое место занимает участник с лучшей суммой очков. При равенстве выше команда с большей суммой фэнтези-очков за турнир.</p>
-      </article>
-    </div>
-  </section>
-
   <footer class="foot">
     <span>QJ League Fantasy · Арена · сезон 2026</span>
     <nav><a href="#rules" data-view-link="rules">Правила очков</a><a href="#team" data-view-link="team">К составу</a></nav>
@@ -12835,6 +13124,7 @@ body.arena-modal-open {
     </div>
   </div>
 
+  <h2 class="podium-title">Лидеры рейтинга</h2>
   <div class="podium" id="podium" aria-label="Топ-3 менеджера"></div>
 
   <div class="rtools">
@@ -14858,6 +15148,13 @@ function ratingStatsMarkup() {
 function ratingModalMarkup(player) {
   const division = DIVISIONS[player.div];
   const lineup = ratingLineup(player);
+  const totalCost = [
+    ...lineup.lines.GK,
+    ...lineup.lines.DEF,
+    ...lineup.lines.MID,
+    ...lineup.lines.FWD,
+    ...lineup.bench,
+  ].reduce((sum, item) => sum + item.price, 0);
   const rows = ['FWD', 'MID', 'DEF', 'GK'].map((pos) => `
     <div class="row" data-count="${lineup.lines[pos].length}">
       ${lineup.lines[pos].map((item) => ratingToken(item, item.id === lineup.captain.id)).join('')}
@@ -14875,6 +15172,7 @@ function ratingModalMarkup(player) {
       <span class="rating-modal__chip">Схема ${lineup.formation}</span>
       <span class="rating-modal__chip">8 тур: +${player.tour}</span>
       <span class="rating-modal__chip">Капитан: ${lineup.captain.name}</span>
+      <span class="rating-modal__chip rating-modal__chip--cost">Стоимость состава: <b>${totalCost.toFixed(1)}</b> F</span>
     </div>
     <div class="rating-lineup">
       <div class="pitch rating-pitch">
@@ -14927,7 +15225,6 @@ function podCard(p, place) {
       <span class="pod__pts">${p.pts}<span>очков</span></span>
       <span class="pod__meta">
         <span class="pod__chip ${p.delta >= 0 ? 'pod__chip--up' : ''}">${p.delta >= 0 ? '↑' : '↓'} ${Math.abs(p.delta)}</span>
-        <span class="pod__chip pod__chip--streak">${p.streak}W</span>
       </span>
     </article>`;
 }
@@ -15166,6 +15463,31 @@ if (bestPlayerBox) {
     const p = RATING.find((x) => x.nick === nick);
     if (p) openRatingModal(p);
   });
+}
+
+// На мобильной раскладке карточка лучшего игрока тура поднимается к началу
+// страницы (сразу под заголовком, над подиумом), на десктопе возвращается
+// в правую колонку. Порог совпадает с мобильной раскладкой приложения.
+const ratingViewEl = $('#view-rating');
+const ratingRailEl = ratingViewEl && ratingViewEl.querySelector('.rrail');
+const ratingPodiumEl = ratingViewEl && ratingViewEl.querySelector('.podium');
+const ratingPodiumLabelEl = ratingViewEl && ratingViewEl.querySelector('.podium-title');
+const ratingMobileQuery = window.matchMedia('(max-width: 1080px)');
+
+function syncBestPlayerPlacement() {
+  if (!ratingViewEl || !ratingRailEl || !ratingPodiumEl || !bestPlayerBox) return;
+  if (ratingMobileQuery.matches) {
+    if (bestPlayerBox.parentElement !== ratingViewEl) {
+      ratingViewEl.insertBefore(bestPlayerBox, ratingPodiumLabelEl || ratingPodiumEl);
+    }
+  } else if (bestPlayerBox.parentElement !== ratingRailEl) {
+    ratingRailEl.insertBefore(bestPlayerBox, ratingRailEl.firstElementChild);
+  }
+}
+
+syncBestPlayerPlacement();
+if (ratingMobileQuery.addEventListener) {
+  ratingMobileQuery.addEventListener('change', syncBestPlayerPlacement);
 }
 
 const ratingModalEl = $('#ratingModal');
@@ -16210,8 +16532,7 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
     iframe = overlay.querySelector('[data-preview-iframe]');
 
     var url = new URL(window.location.href);
-    url.search = '?preview=1';
-    url.hash = '';
+    url.searchParams.set('preview', '1');
     iframe.src = url.href;
 
     setDevice(active);
@@ -18050,43 +18371,19 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
   const HERO_COPY = {
     all: {
       title: 'Арена турниров',
-      text: 'Привет! Это Арена фэнтези-турниров QJ League. Выбирай формат, собирай состав, участвуй и выигрывай. Каждая дуэль — шанс подняться выше.',
-      facts: [
-        ['3', 'формата'],
-        ['3', 'турнира'],
-        ['16', 'участников'],
-        ['3', 'очка за победу'],
-      ],
+      text: 'Привет! Это Арена фэнтези-турниров QJ League. Здесь H2H-дуэли, «Царь горы» и приватные лиги. Выбирай формат, собирай состав, участвуй и выигрывай.',
     },
     h2h: {
       title: 'H2H-турниры',
       text: 'Head-to-head — это дуэли один на один. В каждом туре участники разбиваются на пары, победа приносит 3 очка, а победителя определяют сумма очков и фэнтези-результат.',
-      facts: [
-        ['2', 'турнира'],
-        ['16', 'участников'],
-        ['1', 'дуэль в туре'],
-        ['3', 'очка за победу'],
-      ],
     },
     koth: {
       title: 'Царь горы',
-      text: 'Формат на вылет: 4 тура, очки каждого тура считаются отдельно и не суммируются. После первого тура остаются 50 участников, после второго — 25, после третьего — 10, в четвёртом определяется победитель.',
-      facts: [
-        ['4', 'тура'],
-        ['50 → 25 → 10', 'отсечения'],
-        ['148', 'участников'],
-        ['1', 'победитель'],
-      ],
+      text: 'Формат на вылет: 4 тура, очки каждого тура считаются отдельно и не суммируются. После каждого тура часть участников выбывает, в четвёртом определяется победитель.',
     },
     leagues: {
       title: 'Лиги',
       text: 'Приватные турниры для друзей и команды: создайте лигу, пригласите участников по ссылке и соревнуйтесь по сумме очков в общем зачёте.',
-      facts: [
-        ['1', 'лига на игрока'],
-        ['3–25', 'символов в названии'],
-        ['Ссылка', 'приглашение'],
-        ['Общий', 'зачёт'],
-      ],
     },
   };
 
@@ -18109,7 +18406,7 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
   }
 
   const ICONS = {
-    arrowLeft: '<path d="m15 18-6-6 6-6"/><path d="M9 12h10"/>',
+    arrowLeft: '<path d="M1 12h19"/><path d="m8 5-7 7 7 7"/>',
     check: '<path d="m5 12 4 4 10-10"/>',
     users: '<path d="M16 19v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V19"/><circle cx="9.5" cy="7" r="3.5"/><path d="M17 11a3.5 3.5 0 0 0 0-7"/><path d="M21 19v-1.2a3.4 3.4 0 0 0-2.6-3.3"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -18873,6 +19170,33 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
     return Math.max(419, 615 - (rank - 1) * 6 - jitter);
   }
 
+  function tournamentHref(tournament) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('tournament', tournament.id);
+    if (['all', 'h2h', 'koth'].includes(state.format)) {
+      url.searchParams.set('format', state.format);
+    } else {
+      url.searchParams.delete('format');
+    }
+    url.hash = 'arena';
+    return url.href;
+  }
+
+  function syncArenaQuery() {
+    if (!window.history || !history.replaceState) return;
+    try {
+      const url = new URL(window.location.href);
+      if (state.tournamentId) url.searchParams.set('tournament', state.tournamentId);
+      else url.searchParams.delete('tournament');
+      if (state.format && state.format !== 'all') url.searchParams.set('format', state.format);
+      else url.searchParams.delete('format');
+      url.hash = 'arena';
+      history.replaceState(null, '', url.href);
+    } catch (error) {
+      /* file:// и встроенные предпросмотры могут запрещать replaceState */
+    }
+  }
+
   function h2hCardMarkup(tournament) {
     const joined = isJoined(tournament);
     const finished = tournament.status === 'finished';
@@ -18932,7 +19256,7 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
           ? `<div class="arena-h2h-card__rule">${icon('crown')} ${esc((tournament.cuts || [50, 25, 10, 1]).join(' → '))}</div>`
           : `<div class="arena-progress"><i style="width:${percent}%"></i></div>`}
         <div class="arena-h2h-card__actions">
-          <button class="arena-btn arena-btn--ghost" type="button" data-arena-open="${tournament.id}">${icon('info')} Подробнее</button>
+          <a class="arena-btn arena-btn--ghost" href="${esc(tournamentHref(tournament))}" target="_blank" rel="noopener">${icon('info')} Подробнее</a>
           ${action}
         </div>
       </div>
@@ -19047,10 +19371,13 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
       ? `data-arena-demo-match="${esc(match.tournamentId)}"`
       : `data-arena-match-open="${esc(match.id)}"`;
 
-    return `<div class="arena-match${upcoming ? ' is-upcoming' : ''}${isDemo ? ' is-demo' : ''}">
+    return `<div class="arena-match-item">
+      <div class="arena-match${upcoming ? ' is-upcoming' : ''}${isDemo ? ' is-demo' : ''}">
       <div class="arena-match__team arena-match__team--left">
-        ${avatarMarkup(match.team1.name, 'arena-avatar--sm')}
-        <b>${esc(match.team1.name)}</b>
+        <span class="arena-match__player">
+          ${avatarMarkup(match.team1.name, 'arena-avatar--sm')}
+          <b>${esc(match.team1.name)}</b>
+        </span>
         ${upcoming ? '' : formMarkup(recentFormFor(match.team1, match.tournamentId || match.id))}
       </div>
       <div class="arena-match__center">
@@ -19058,13 +19385,17 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
         <span class="arena-match__state">${stateLabel}</span>
       </div>
       <div class="arena-match__team arena-match__team--right">
+        <span class="arena-match__player">
+          <b>${esc(match.team2.name)}</b>
+          ${avatarMarkup(match.team2.name, 'arena-avatar--sm')}
+        </span>
         ${upcoming ? '' : formMarkup(recentFormFor(match.team2, match.tournamentId || match.id))}
-        <b>${esc(match.team2.name)}</b>
-        ${avatarMarkup(match.team2.name, 'arena-avatar--sm')}
       </div>
       ${upcoming
         ? `<span class="arena-match__soon">${icon('clock')} Ожидается</span>`
-        : `<button class="arena-match__more" type="button" ${actionAttr} aria-label="Подробнее о матче">${icon('info')} Подробнее</button>`}
+        : `<button class="arena-match__more" type="button" ${actionAttr} aria-expanded="false" aria-label="Подробнее о матче">${icon('info')} Подробнее</button>`}
+      </div>
+      <div class="arena-match-detail" hidden></div>
     </div>`;
   }
 
@@ -19871,78 +20202,106 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
       </div>`, 'confirm');
   }
 
-  function playerRowMarkup(player, bench, compare) {
+  function lineupBaseTotal(lineup) {
+    return (lineup.starters || [])
+      .filter((player) => player.played)
+      .reduce((sum, player) => sum + player.points, 0);
+  }
+
+  function lineupSubsTotal(lineup) {
+    return (lineup.bench || [])
+      .filter((player) => player.used)
+      .reduce((sum, player) => sum + player.points, 0);
+  }
+
+  function matchPlayerRowMarkup(player, bench, compare) {
     const out = !bench && player.played === false;
     const used = bench && player.used;
     const classes = [
-      'arena-player-row',
+      'arena-match-player',
       out ? 'is-out' : '',
       used ? 'is-used' : '',
     ].filter(Boolean).join(' ');
-    const tag = used
-      ? '<span class="arena-player-row__tag">вышел</span>'
-      : out
-        ? '<span class="arena-player-row__tag">не вышел</span>'
-        : '';
-    const pointsClass = `arena-player-row__points${compare ? ` is-${compare}` : ''}`;
+    const title = out ? 'Не вышел на поле' : used ? 'Вышел на замену' : '';
     return `<div class="${classes}">
-      <span class="arena-player-row__pos">${POS_LABEL[player.pos]}</span>
-      <span class="arena-player-row__name">${esc(player.name)}</span>
-      ${tag}
-      <span class="${pointsClass}">${out ? '—' : formatPoints(player.points)}</span>
+      <span class="arena-match-player__pos">${POS_LABEL[player.pos]}</span>
+      <span class="arena-match-player__name"${title ? ` title="${title}"` : ''}>${esc(player.name)}</span>
+      <span class="arena-match-player__points is-${compare}">${out ? '—' : formatPoints(player.points)}</span>
     </div>`;
   }
 
-  function lineupMarkup(teamName, lineup, opponentLineup) {
-    const starterCompare = lineup.starters.map((player, index) => comparePoints(
-      effectivePoints(player, false),
-      effectivePoints(opponentLineup && opponentLineup.starters[index], false),
-    ));
-    const benchCompare = lineup.bench.map((player, index) => comparePoints(
-      effectivePoints(player, true),
-      effectivePoints(opponentLineup && opponentLineup.bench[index], true),
-    ));
-    return `<div class="arena-lineup">
-      <div class="arena-lineup__head">
-        <b>${esc(teamName)}</b>
-        <span>${formatPoints(lineup.total)} очков</span>
-      </div>
-      <div class="arena-lineup__section">Основа</div>
-      ${lineup.starters.map((player, index) => playerRowMarkup(player, false, starterCompare[index])).join('')}
-      <div class="arena-lineup__section">Замена</div>
-      ${lineup.bench.map((player, index) => playerRowMarkup(player, true, benchCompare[index])).join('')}
-    </div>`;
+  function matchLineupColumnMarkup(lineup, opponentLineup, bench) {
+    const players = bench ? lineup.bench : lineup.starters;
+    const opponents = opponentLineup ? (bench ? opponentLineup.bench : opponentLineup.starters) : [];
+    return `<div class="arena-match-detail__col">${players.map((player, index) => {
+      const compare = comparePoints(
+        effectivePoints(player, bench),
+        effectivePoints(opponents[index], bench),
+      );
+      return matchPlayerRowMarkup(player, bench, compare);
+    }).join('')}</div>`;
   }
 
-  function openMatchModal(tournament, match) {
-    if (!match.lineup1 || !match.lineup2) return;
+  function matchDetailMarkup(tournament, match) {
+    if (!match.lineup1 || !match.lineup2) return '';
     const last1 = recentFormFor(match.team1, tournament.id);
     const last2 = recentFormFor(match.team2, tournament.id);
     const score1Class = comparePoints(match.score1, match.score2);
     const score2Class = comparePoints(match.score2, match.score1);
-    openModal(`<h2 class="arena-modal__title" id="arenaModalTitle">${esc(match.stageName)}</h2>
-      <p class="arena-modal__text">${esc(tournament.name)} · ${esc(match.team1.name)} — ${esc(match.team2.name)}</p>
-      <div class="arena-vs">
-        <div class="arena-vs__team">
-          <b>${esc(match.team1.name)}</b>
-          ${lastFiveNumbersMarkup(last1)}
-          <span class="arena-vs__sub">${match.lineup1.substitutions} ${substitutionWord(match.lineup1.substitutions)} учтено</span>
-        </div>
-        <div class="arena-vs__score"><b class="is-${score1Class}">${formatPoints(match.score1)}</b><i>:</i><b class="is-${score2Class}">${formatPoints(match.score2)}</b></div>
-        <div class="arena-vs__team">
-          <b>${esc(match.team2.name)}</b>
-          ${lastFiveNumbersMarkup(last2)}
-          <span class="arena-vs__sub">${match.lineup2.substitutions} ${substitutionWord(match.lineup2.substitutions)} учтено</span>
-        </div>
+    const teamBlock = (team, last, score, scoreClass, lineup) => `<div class="arena-match-detail__team">
+      <span class="arena-match-detail__label">Последние 5 матчей</span>
+      ${lastFiveNumbersMarkup(last)}
+      <b class="arena-match-detail__name">${esc(team.name)}</b>
+      <span class="arena-match-detail__total is-${scoreClass}">${formatPoints(score)}</span>
+      <div class="arena-match-detail__breakdown">
+        <span>Основа <b>${formatPoints(lineupBaseTotal(lineup))}</b></span>
+        <span>Замены учтено <b>${formatPoints(lineupSubsTotal(lineup))}</b></span>
       </div>
-      <div class="arena-lineups">
-        ${lineupMarkup(match.team1.name, match.lineup1, match.lineup2)}
-        ${lineupMarkup(match.team2.name, match.lineup2, match.lineup1)}
+    </div>`;
+    return `<div class="arena-match-detail__head">
+        ${teamBlock(match.team1, last1, match.score1, score1Class, match.lineup1)}
+        ${teamBlock(match.team2, last2, match.score2, score2Class, match.lineup2)}
       </div>
-      <div class="arena-modal__foot">
-        <span>Запасной учитывается, если основной игрок не вышел на поле.</span>
-        <span>Итог: ${formatPoints(match.score1)} : ${formatPoints(match.score2)}</span>
-      </div>`);
+      <div class="arena-match-detail__section">Основа</div>
+      <div class="arena-match-detail__columns">
+        ${matchLineupColumnMarkup(match.lineup1, match.lineup2, false)}
+        ${matchLineupColumnMarkup(match.lineup2, match.lineup1, false)}
+      </div>
+      <div class="arena-match-detail__section">Замена</div>
+      <div class="arena-match-detail__columns">
+        ${matchLineupColumnMarkup(match.lineup1, match.lineup2, true)}
+        ${matchLineupColumnMarkup(match.lineup2, match.lineup1, true)}
+      </div>
+      <p class="arena-match-detail__note">Запасной учитывается, если основной игрок не вышел на поле.</p>`;
+  }
+
+  function toggleMatchDetail(tournament, match, button) {
+    const item = button.closest('.arena-match-item');
+    if (!item) return;
+    const detail = item.querySelector('.arena-match-detail');
+    const html = matchDetailMarkup(tournament, match);
+    if (!detail || !html) return;
+
+    document.querySelectorAll('.arena-match-item.is-open').forEach((other) => {
+      if (other === item) return;
+      other.classList.remove('is-open');
+      const otherDetail = other.querySelector('.arena-match-detail');
+      if (otherDetail) otherDetail.hidden = true;
+      const otherButton = other.querySelector('[data-arena-match-open], [data-arena-demo-match]');
+      if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+    });
+
+    if (item.classList.contains('is-open')) {
+      item.classList.remove('is-open');
+      detail.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      return;
+    }
+
+    detail.innerHTML = html;
+    detail.hidden = false;
+    item.classList.add('is-open');
+    button.setAttribute('aria-expanded', 'true');
   }
 
   function buildDemoMatch(tournament) {
@@ -19971,28 +20330,21 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
     };
   }
 
-  function openDemoMatchModal(tournament) {
-    const match = buildDemoMatch(tournament);
-    if (match) openMatchModal(tournament, match);
-  }
-
   /* ---------- события ---------- */
 
   function renderHero() {
     const copy = HERO_COPY[state.format] || HERO_COPY.all;
     const title = $('#arenaHeroTitle');
     const text = $('#arenaHeroText');
-    const facts = $('#arenaHeroFacts');
     if (title) title.textContent = copy.title;
     if (text) text.textContent = copy.text;
-    if (facts) {
-      facts.innerHTML = copy.facts
-        .map(([value, label]) => `<span><b>${esc(value)}</b> ${esc(label)}</span>`)
-        .join('');
-    }
+    const arenaArt = $('#arenaHeroArena');
+    const leaguesArt = $('#arenaHeroLeagues');
     const duelArt = $('#arenaHeroDuel');
     const kothArt = $('#arenaHeroKoth');
-    if (duelArt) duelArt.hidden = state.format === 'koth';
+    if (arenaArt) arenaArt.hidden = state.format !== 'all';
+    if (leaguesArt) leaguesArt.hidden = state.format !== 'leagues';
+    if (duelArt) duelArt.hidden = state.format !== 'h2h';
     if (kothArt) kothArt.hidden = state.format !== 'koth';
   }
 
@@ -20000,6 +20352,7 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
     const listView = $('#arenaListView');
     const detailView = $('#arenaDetailView');
     if (!listView || !detailView) return;
+    const view = $('#view-arena');
 
     renderHero();
 
@@ -20011,15 +20364,14 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
 
     const h2hPanel = $('#arenaH2HPanel');
     const leagueView = $('#arenaLeagueView');
-    const h2hRules = $('#arenaH2HRules');
     const isLeagues = state.format === 'leagues';
     const showTournaments = state.format !== 'leagues';
     if (h2hPanel) h2hPanel.hidden = !showTournaments;
     if (leagueView) leagueView.hidden = !isLeagues;
-    if (h2hRules) h2hRules.hidden = state.format !== 'h2h';
     const sortWrap = $('#arenaSortWrap');
     if (sortWrap) sortWrap.hidden = !showTournaments;
     if (isLeagues) {
+      if (view) view.classList.remove('is-detail');
       renderLeagues();
       return;
     }
@@ -20027,6 +20379,7 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
     const selected = state.tournamentId
       ? TOURNAMENTS.find((tournament) => tournament.id === state.tournamentId)
       : null;
+    if (view) view.classList.toggle('is-detail', Boolean(selected));
 
     if (selected) {
       listView.hidden = true;
@@ -20040,17 +20393,6 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
     }
   }
 
-  function openTournament(id) {
-    state.tournamentId = id;
-    state.stageIndex = null;
-    state.kothStage = 0;
-    renderArena();
-    window.requestAnimationFrame(() => {
-      const detail = $('#arenaDetailView');
-      if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }
-
   function handleClick(event) {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -20062,6 +20404,7 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
       state.tournamentId = null;
       state.stageIndex = null;
       state.kothStage = 0;
+      syncArenaQuery();
       renderArena();
       return;
     }
@@ -20185,13 +20528,10 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
     const demoMatch = target.closest('[data-arena-demo-match]');
     if (demoMatch) {
       const tournament = TOURNAMENTS.find((item) => item.id === demoMatch.dataset.arenaDemoMatch);
-      if (tournament) openDemoMatchModal(tournament);
-      return;
-    }
-
-    const open = target.closest('[data-arena-open]');
-    if (open) {
-      openTournament(open.dataset.arenaOpen);
+      if (tournament) {
+        const match = buildDemoMatch(tournament);
+        if (match) toggleMatchDetail(tournament, match, demoMatch);
+      }
       return;
     }
 
@@ -20214,6 +20554,7 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
       state.tournamentId = null;
       state.stageIndex = null;
       state.kothStage = 0;
+      syncArenaQuery();
       renderArena();
       window.requestAnimationFrame(() => {
         const list = $('#arenaListView');
@@ -20242,13 +20583,30 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
       if (!tournament) return;
       ensureGenerated(tournament);
       const match = tournament._allMatches.find((item) => item.id === matchOpen.dataset.arenaMatchOpen);
-      if (match) openMatchModal(tournament, match);
+      if (match) toggleMatchDetail(tournament, match, matchOpen);
     }
   }
 
   function init() {
     const view = $('#view-arena');
     if (!view) return;
+    const params = new URLSearchParams(window.location.search);
+    const requestedFormat = params.get('format');
+    const requestedTournament = params.get('tournament');
+    const initialTournament = requestedTournament
+      ? TOURNAMENTS.find((tournament) => tournament.id === requestedTournament)
+      : null;
+    if (initialTournament) {
+      state.tournamentId = initialTournament.id;
+      state.stageIndex = null;
+      state.kothStage = 0;
+      const fallbackFormat = initialTournament.kind === 'koth' ? 'koth' : 'h2h';
+      state.format = ['all', 'h2h', 'koth'].includes(requestedFormat)
+        ? requestedFormat
+        : fallbackFormat;
+    } else if (['all', 'h2h', 'koth', 'leagues'].includes(requestedFormat)) {
+      state.format = requestedFormat;
+    }
     window.addEventListener('resize', () => {
       if (kothTableSyncFrame != null) cancelAnimationFrame(kothTableSyncFrame);
       kothTableSyncFrame = requestAnimationFrame(syncKothTableHeight);
