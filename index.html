@@ -1425,9 +1425,9 @@ a:hover .arr, button:hover .arr { transform: translate(2px, -3px); }
 
     <div class="head-side">
       <div class="lang" role="group" aria-label="Язык интерфейса">
-        <button class="lang__btn is-on" type="button" aria-pressed="true">RU</button>
-        <button class="lang__btn" type="button" aria-pressed="false">KZ</button>
-        <button class="lang__btn" type="button" aria-pressed="false">EN</button>
+        <button class="lang__btn is-on" type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button class="lang__btn" type="button" data-lang="kz" aria-pressed="false">KZ</button>
+        <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <a class="btn btn--brand" href="#profile">Войти</a>
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
@@ -1752,7 +1752,7 @@ a:hover .arr, button:hover .arr { transform: translate(2px, -3px); }
             <li><span>02</span><b>Поставь на исход</b></li>
             <li><span>03</span><b>Забери серию и призы</b></li>
           </ol>
-          <a class="btn btn--brand btn--lg" href="#games">Открыть Predict Battle <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn--brand btn--lg" href="predict-battle.html">Открыть Predict Battle <span class="arr" aria-hidden="true">↗</span></a>
         </div>
 
         <div class="pick" aria-label="Пример прогноза на матч">
@@ -1834,10 +1834,10 @@ a:hover .arr, button:hover .arr { transform: translate(2px, -3px); }
       <nav class="foot-nav" aria-label="Подвал">
         <div>
           <b>Игры</b>
-          <a href="#games">Фэнтези</a>
+          <a href="fantasy.html">Фэнтези</a>
           <a href="predict-battle.html">Predict Battle</a>
           <a href="#games">QJL Predict</a>
-          <a href="#games">QJL Арена</a>
+          <a href="arena.html">QJL Арена</a>
         </div>
         <div>
           <b>Лига</b>
@@ -1850,7 +1850,7 @@ a:hover .arr, button:hover .arr { transform: translate(2px, -3px); }
           <b>Помощь</b>
           <a href="#how">Как это работает</a>
           <a href="#profile">Профиль</a>
-          <a href="#games">Правила игр</a>
+          <a href="fantasy.html#rules">Правила игр</a>
         </div>
       </nav>
       <div class="foot-social" aria-label="Соцсети лиги">
@@ -1863,8 +1863,8 @@ a:hover .arr, button:hover .arr { transform: translate(2px, -3px); }
     <div class="foot-bottom">
       <span>© 2026 QJ League. Все игры — демо для презентации.</span>
       <div class="foot-legal">
-        <a href="#top">Пользовательское соглашение</a>
-        <a href="#top">Политика конфиденциальности</a>
+        <a href="https://qjl.kz/terms" target="_blank" rel="noopener">Пользовательское соглашение</a>
+        <a href="https://qjl.kz/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a>
         <span>Разработано SportIT</span>
       </div>
     </div>
@@ -1876,6 +1876,28 @@ a:hover .arr, button:hover .arr { transform: translate(2px, -3px); }
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- language switch (demo) ---------- */
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll("[data-lang]"));
+  function applyLang(code, persist) {
+    langButtons.forEach(function (button) {
+      var on = button.getAttribute("data-lang") === code;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.documentElement.lang = code;
+    if (persist) {
+      try { localStorage.setItem("qjl.lang", code); } catch (e) {}
+    }
+  }
+  langButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyLang(button.getAttribute("data-lang"), true);
+    });
+  });
+  var savedLang = null;
+  try { savedLang = localStorage.getItem("qjl.lang"); } catch (e) {}
+  if (savedLang) applyLang(savedLang, false);
 
   /* ---------- mobile menu ---------- */
   var burger = document.getElementById("burger");

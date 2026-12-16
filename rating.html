@@ -12833,7 +12833,7 @@ body.arena-modal-open {
 
   <footer class="foot">
     <span>QJ League Fantasy · сезон 2026</span>
-    <nav><a href="#rules" data-view-link="rules">Правила</a><a href="#">Помощь</a><a href="#">Пригласить друга</a></nav>
+    <nav><a href="#rules" data-view-link="rules">Правила</a><a href="#rules" data-view-link="rules">Помощь</a><a href="?format=leagues#arena">Пригласить друга</a></nav>
   </footer>
 </main>
 
@@ -13192,7 +13192,7 @@ body.arena-modal-open {
 
   <footer class="foot">
     <span>QJ League Fantasy · сезон 2026</span>
-    <nav><a href="#rules" data-view-link="rules">Правила рейтинга</a><a href="#">Помощь</a></nav>
+    <nav><a href="#rules" data-view-link="rules">Правила рейтинга</a><a href="#rules" data-view-link="rules">Помощь</a></nav>
   </footer>
 </main>
 
@@ -13478,7 +13478,7 @@ body.arena-modal-open {
 
   <footer class="foot">
     <span>QJ League Fantasy · сезон 2026</span>
-    <nav><a href="#team" data-view-link="team">К составу</a><a href="#">Помощь</a></nav>
+    <nav><a href="#team" data-view-link="team">К составу</a><a href="#rules" data-view-link="rules">Помощь</a></nav>
   </footer>
 </main>
 
@@ -16475,6 +16475,18 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
   // Внутри iframe-предпросмотра служебные элементы не нужны
   if (params && params.get('preview') === '1') {
     document.body.classList.add('is-device-preview');
+    // Ссылки, которые перезагружают ту же страницу (например, переход
+    // в лиги из подвала), не должны терять служебный режим предпросмотра.
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (link) {
+      var raw = link.getAttribute('href');
+      if (!raw || raw.charAt(0) === '#' || raw.charAt(0) === '/' || /^[a-z][a-z0-9+.-]*:/i.test(raw)) return;
+      try {
+        var target = new URL(raw, window.location.href);
+        if (target.pathname !== window.location.pathname) return;
+        target.searchParams.set('preview', '1');
+        link.href = target.href;
+      } catch (e) {}
+    });
     return;
   }
 
