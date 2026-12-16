@@ -35,13 +35,15 @@
 /* =====================================================================
    QJL Arena — виртуальный матч 6×6
    Тёмная система QJL: #050a14, панели #0a1424, синий #119eed,
-   заголовки PF Din Text Comp Pro, текст Jost.
+   единый шрифт — GT Walsheim Pro.
    ===================================================================== */
 
 :root {
   --bg: #050a14;
   --panel: #0a1424;
   --panel-2: #101d33;
+  --font-display: "GT Walsheim Pro", sans-serif;
+  --font-ui: "GT Walsheim Pro", sans-serif;
   --orange: #119eed;
   --orange-soft: rgba(17, 158, 237, 0.14);
   --line: rgba(255, 255, 255, 0.1);
@@ -10259,7 +10261,7 @@ window.QJL_CLUBS = [{"id": "kairat", "name": "Кайрат", "short": "Кайр�
       '<circle cx="256" cy="205" r="96" fill="rgba(255,255,255,.16)"/>' +
       '<circle cx="256" cy="188" r="62" fill="rgba(255,255,255,.28)"/>' +
       '<path d="M120 470c12-100 66-152 136-152s124 52 136 152Z" fill="rgba(255,255,255,.18)"/>' +
-      '<text x="256" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="108" font-weight="700" fill="#fff" opacity=".92">' + letters + '</text>' +
+      '<text x="256" y="296" text-anchor="middle" font-family="GT Walsheim Pro, sans-serif" font-size="108" font-weight="700" fill="#fff" opacity=".92">' + letters + '</text>' +
       '</svg>';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
@@ -13614,12 +13616,12 @@ window.QJL_CLUBS = [{"id": "kairat", "name": "Кайрат", "short": "Кайр�
     ctx.stroke();
 
     ctx.fillStyle = dark ? '#0b0b0d' : '#ffffff';
-    ctx.font = '700 ' + Math.round(pxUI(10) * (opts.scale || 1)) + 'px Jost, sans-serif';
+    ctx.font = '700 ' + Math.round(pxUI(10) * (opts.scale || 1)) + 'px "GT Walsheim Pro", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, x, y + 0.5);
 
-    ctx.font = '500 ' + pxUI(9) + 'px Jost, sans-serif';
+    ctx.font = '500 ' + pxUI(9) + 'px "GT Walsheim Pro", sans-serif';
     ctx.fillStyle = 'rgba(1,18,54,0.72)';
     // у гостей подпись сверху: мяч всегда идёт впереди, по направлению атаки
     const nameY = opts.nameAbove ? y - radius - pxUI(9) : y + radius + pxUI(11);
@@ -13980,7 +13982,7 @@ window.QJL_CLUBS = [{"id": "kairat", "name": "Кайрат", "short": "Кайр�
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = 'rgba(8, 8, 8, 0.78)';
-    ctx.font = '900 ' + pxUI(10) + 'px "PF Din", Jost, sans-serif';
+    ctx.font = '900 ' + pxUI(10) + 'px "GT Walsheim Pro", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('!', 0, pxUI(1));
@@ -13993,7 +13995,7 @@ window.QJL_CLUBS = [{"id": "kairat", "name": "Кайрат", "short": "Кайр�
     ctx.globalAlpha = alpha;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = '900 ' + pxUI(26) + 'px "PF Din", Jost, sans-serif';
+    ctx.font = '900 ' + pxUI(26) + 'px "GT Walsheim Pro", sans-serif';
     const labelWidth = ctx.measureText(text).width;
     ctx.fillStyle = 'rgba(4, 4, 4, 0.72)';
     ctx.beginPath();
@@ -14094,26 +14096,26 @@ window.QJL_CLUBS = [{"id": "kairat", "name": "Кайрат", "short": "Кайр�
     ctx.fillRect(0, 0, CW, CH);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#011236';
-    ctx.font = '900 ' + pxUI(40) + 'px "PF Din", Jost, sans-serif';
+    ctx.font = '900 ' + pxUI(40) + 'px "GT Walsheim Pro", sans-serif';
     ctx.fillText('СЕРИЯ ПЕНАЛЬТИ', CW / 2, CH / 2 - pxUI(120));
 
     const rounds = scene.shootout.rounds;
     const visible = Math.min(rounds.length, Math.floor(t / 0.55) + 1);
-    ctx.font = '600 ' + pxUI(22) + 'px Jost, sans-serif';
+    ctx.font = '600 ' + pxUI(22) + 'px "GT Walsheim Pro", sans-serif';
     rounds.slice(0, visible).forEach((round, index) => {
       const y = CH / 2 - pxUI(40) + index * pxUI(44);
       ctx.fillStyle = round.home ? '#8ce99a' : '#ff7b7b';
       ctx.fillText(round.home ? '●' : '○', CW / 2 - pxUI(120), y);
       ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.font = '500 ' + pxUI(16) + 'px Jost, sans-serif';
+      ctx.font = '500 ' + pxUI(16) + 'px "GT Walsheim Pro", sans-serif';
       ctx.fillText((round.sudden ? 'доп. ' : '') + 'раунд ' + round.round, CW / 2, y);
-      ctx.font = '600 ' + pxUI(22) + 'px Jost, sans-serif';
+      ctx.font = '600 ' + pxUI(22) + 'px "GT Walsheim Pro", sans-serif';
       ctx.fillStyle = round.away ? '#8ce99a' : '#ff7b7b';
       ctx.fillText(round.away ? '●' : '○', CW / 2 + pxUI(120), y);
     });
 
     ctx.fillStyle = '#119eed';
-    ctx.font = '900 ' + pxUI(54) + 'px "PF Din", Jost, sans-serif';
+    ctx.font = '900 ' + pxUI(54) + 'px "GT Walsheim Pro", sans-serif';
     ctx.fillText(scene.shootout.score.home + ' : ' + scene.shootout.score.away, CW / 2, CH / 2 + pxUI(260));
     ctx.restore();
   }
