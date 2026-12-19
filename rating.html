@@ -15896,7 +15896,6 @@ if (deepFormation && FORMATIONS[deepFormation]) {
 }
 
 const deepId = Number(params.get('player'));
-if (deepId && byId(deepId)) openSheet(byId(deepId));
 
 /* ---------- переключатель языков ---------- */
 
@@ -16488,6 +16487,24 @@ if (shareRank) {
 
 renderRating();
 showView(location.hash.replace('#', '') || document.body.dataset.startView || 'team');
+
+// Прямая ссылка на состав менеджера: ?manager=sakenq#rating
+const deepManagerNick = params.get('manager');
+if (deepManagerNick) {
+  const deepManager = RATING.find((item) => item.nick === deepManagerNick);
+  if (deepManager) {
+    showView('rating');
+    openRatingModal(deepManager);
+  }
+}
+
+// Карточка игрока: ?player=9#team (ждём загрузки player.js)
+if (deepId && byId(deepId)) {
+  window.addEventListener('load', () => {
+    const player = byId(deepId);
+    if (player) openSheet(player);
+  }, { once: true });
+}
 
 </script>
 <script>
@@ -17882,6 +17899,12 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
   const startBtn = document.getElementById('tourStart');
   if (startBtn) startBtn.addEventListener('click', start);
 
+  try {
+    if (new URLSearchParams(window.location.search).get('tour') === '1') {
+      window.addEventListener('load', start, { once: true });
+    }
+  } catch (error) { /* ignore */ }
+
   window.QJLTour = { start, stop };
 })();
 
@@ -18046,6 +18069,11 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
   if (openBtn) openBtn.addEventListener('click', open);
 
   window.QJLSeasonCalendar = { open, close };
+  try {
+    if (new URLSearchParams(window.location.search).get('season') === '1') {
+      window.addEventListener('load', open, { once: true });
+    }
+  } catch (error) { /* ignore */ }
 })();
 
 </script>
@@ -18390,6 +18418,11 @@ showView(location.hash.replace('#', '') || document.body.dataset.startView || 't
   });
 
   window.QJLAIRecs = { open, close, render: renderBlock };
+  try {
+    if (new URLSearchParams(window.location.search).get('recs') === '1') {
+      window.addEventListener('load', open, { once: true });
+    }
+  } catch (error) { /* ignore */ }
 })();
 
 </script>

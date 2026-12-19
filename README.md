@@ -1,13 +1,17 @@
 # QJL Fantasy — прототипы
 
-Три экрана фэнтези Freedom QJ League, Predict Battle и QJL Арена в одном
-репозитории. Точка входа сайта — **«Моя команда»**.
+Экраны фэнтези Freedom QJ League, Predict Battle и QJL Арена в одном
+репозитории. Точка входа сайта — **«QJL верстка»** (`index.html`):
+каталог экранов и окон QJL Fantasy 3.1, дизайн-система, «Моя команда»
+и презентация «Рекламные интеграции».
 
 | Файл | Что это |
 | --- | --- |
-| `index.html` | **«Моя команда»** — точка входа сайта, копия `fantasy.html` |
+| `index.html` | **«QJL верстка»** — точка входа сайта: 45 desktop- и 40 mobile-карточек экранов, ссылки на все разделы, окна и дизайн-систему |
+| `design.html` | Дизайн-система QJL: палитра, GT Walsheim Pro, сетка, компоненты |
+| `qjl-ads-2027/index.html` | Презентация «QJL Fantasy 2027 — рекламные интеграции» (11 слайдов) |
 | `predict-battle.html` | **Predict Battle** — «Мои прогнозы»: этап 75 (22-й тур) Freedom QJ League 2026, 6 матчей, очки за исход/разницу/счёт, место в лиге |
-| `fantasy.html` | «Моя команда»: поле с футболками, перетаскивание по позициям, схемы 4-3-3 / 4-4-2 / 3-5-2, бустеры, поиск, карточка игрока |
+| `fantasy.html` | **«Моя команда»** — экран сборки состава: поле с футболками, перетаскивание по позициям, схемы 4-3-3 / 4-4-2 / 3-5-2, бустеры, поиск, карточка игрока |
 | `rating.html` | Рейтинг менеджеров: подиум топ-3, дивизионы, движение за тур, своя строка |
 | `arena.html` | QJL Arena 6×6: собери шестёрку, тактика, матч с 2D-анимацией и отчётом |
 
@@ -40,14 +44,17 @@
 
 ## Ссылки
 
-- Точка входа `index.html` — копия `fantasy.html` («Моя команда»).
+- Точка входа `index.html` — «QJL верстка»; кнопка «Открыть „Мою команду“» ведёт на `fantasy.html`.
+- `design.html` — дизайн-система; `qjl-ads-2027/index.html` — презентация рекламных интеграций.
+- `fantasy.html` и `rating.html` — самодостаточные сборки QJL Fantasy 3.1 (с deep links `?manager=`, `?player=`, `?recs=`, `?season=`, `?tour=`).
 - `arena.html` ↔ `fantasy.html` / `rating.html` — перелинкованы в шапке.
 
 ## Сборка
 
-- `index.html` — копия `fantasy.html` (точка входа сайта — «Моя команда»).
-  Сборка QJL Game Center (`python3 qjl-start/build.py`) сейчас публикует
-  только локальную версию и не перезаписывает главную страницу сайта.
+- `index.html`, `design.html`, `qjl-ads-2027/index.html`, `logo.svg` — публикация
+  стартовой страницы и дизайн-системы:
+  `python3 qjl-fantasy/tools/build_public.py` (исходники — `qjl-fantasy/pages/`,
+  ссылки `../QJL-Fantasy-3.1.html` переписываются в `fantasy.html`).
 - `arena.html` — копия `qjl-arena/index-bundle.html` после
   `python3 qjl-arena/bundle.py`.
 - `predict-battle.html` — копия `qjl-predict/index.html` после
